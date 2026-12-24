@@ -4,277 +4,277 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'app_colors.dart';
 
 class TextStyles {
-  static TextStyle blackBold32 = TextStyle(
+  static TextStyle get blackBold32 => TextStyle(
     fontSize: 32.sp,
     fontWeight: FontWeight.bold,
     color: AppColors.textPrimary,
     fontFamily: 'Alexandria',
   );
 
-  static TextStyle greyColor2Regular14 = TextStyle(
+  static TextStyle get greyColor2Regular14 => TextStyle(
     fontSize: 14.sp,
     color: AppColors.greenLight,
     fontFamily: 'Alexandria',
   );
-  static TextStyle darkGrey = TextStyle(
+  static TextStyle get darkGrey => TextStyle(
     fontSize: 16.sp,
-    color: const Color.fromARGB(255, 65, 67, 63),
+    color: AppColors.textSecondary,
     fontFamily: 'Alexandria',
   );
 
-  static TextStyle whiteBold14 = TextStyle(
+  static TextStyle get whiteBold14 => TextStyle(
     fontSize: 14.sp,
     color: AppColors.warningLight,
     fontWeight: FontWeight.bold,
     fontFamily: 'Alexandria',
   );
 
-  static TextStyle whiteBold15 = TextStyle(
+  static TextStyle get whiteBold15 => TextStyle(
     fontSize: 15.sp,
     color: AppColors.warningLight,
     fontWeight: FontWeight.bold,
     fontFamily: 'Alexandria',
   );
 
-  static TextStyle greyRegular15 = TextStyle(
+  static TextStyle get greyRegular15 => TextStyle(
     fontSize: 15.sp,
     color: AppColors.greenLight,
     fontFamily: 'Alexandria',
   );
 
-  static TextStyle blueRegular15 = TextStyle(
+  static TextStyle get blueRegular15 => TextStyle(
     fontSize: 15.sp,
     color: AppColors.mainAppColor,
     fontFamily: 'Alexandria',
   );
 
-  static TextStyle blackLight15 = TextStyle(
+  static TextStyle get blackLight15 => TextStyle(
     fontSize: 15.sp,
-    // color: AppColors.blackColor,
+    // color: AppColors.textPrimary,
     fontWeight: FontWeight.w300,
     fontFamily: 'Alexandria',
   );
 
-  static TextStyle blackBold16 = TextStyle(
+  static TextStyle get blackBold16 => TextStyle(
     fontSize: 16.sp,
-    // color: AppColors.blackColor,
+    // color: AppColors.textPrimary,
     fontWeight: FontWeight.bold,
     fontFamily: 'Alexandria',
   );
 
-  static TextStyle blackBold14 = TextStyle(
+  static TextStyle get blackBold14 => TextStyle(
     fontSize: 14.sp,
-    // color: AppColors.blackColor,
+    // color: AppColors.textPrimary,
     fontWeight: FontWeight.bold,
     fontFamily: 'Alexandria',
   );
-  static TextStyle blackRegular16 = TextStyle(
+  static TextStyle get blackRegular16 => TextStyle(
     fontSize: 16.sp,
-    // color: AppColors.blackColor,
+    // color: AppColors.textPrimary,
     fontWeight: FontWeight.w300,
     fontFamily: 'Alexandria',
   );
-  static TextStyle blackRegular18 = TextStyle(
+  static TextStyle get blackRegular18 => TextStyle(
     fontSize: 18.sp,
-    // color: AppColors.blackColor,
+    // color: AppColors.textPrimary,
     fontWeight: FontWeight.w400,
     fontFamily: 'Alexandria',
   );
-  static TextStyle blackRegular14 = TextStyle(
+  static TextStyle get blackRegular14 => TextStyle(
     fontSize: 14.sp,
-    // color: AppColors.blackColor,
+    // color: AppColors.textPrimary,
     fontWeight: FontWeight.w300,
     fontFamily: 'Alexandria',
   );
 
-  static TextStyle blackExtraBold16 = TextStyle(
+  static TextStyle get blackExtraBold16 => TextStyle(
     fontSize: 16.sp,
-    // color: AppColors.blackColor,
+    // color: AppColors.textPrimary,
     fontWeight: FontWeight.w800,
     fontFamily: 'Alexandria',
   );
-  static TextStyle appBarTextStyle = blackExtraBold16;
+  static TextStyle get appBarTextStyle => blackExtraBold16;
 
-  static TextStyle blackExtraBold20 = TextStyle(
+  static TextStyle get blackExtraBold20 => TextStyle(
     fontSize: 20.sp,
-    // color: AppColors.blackColor,
+    // color: AppColors.textPrimary,
     fontWeight: FontWeight.w800,
     fontFamily: 'Alexandria',
   );
 
-  static TextStyle blackExtraBold10 = TextStyle(
+  static TextStyle get blackExtraBold10 => TextStyle(
     fontSize: 10.sp,
-    // color: AppColors.blackColor,
+    // color: AppColors.textPrimary,
     fontWeight: FontWeight.w800,
     fontFamily: 'Alexandria',
   );
 
-  static TextStyle hintTextLight12 = TextStyle(
+  static TextStyle get hintTextLight12 => TextStyle(
     fontSize: 12.sp,
     color: AppColors.textHint,
     fontWeight: FontWeight.w300,
     fontFamily: 'Alexandria',
   );
 
-  static TextStyle blackBold12 = TextStyle(
+  static TextStyle get blackBold12 => TextStyle(
     fontSize: 12.sp,
-    // color: AppColors.blackColor,
+    // color: AppColors.textPrimary,
     fontWeight: FontWeight.bold,
     fontFamily: 'Alexandria',
   );
 
-  static TextStyle blackBold20 = TextStyle(
+  static TextStyle get blackBold20 => TextStyle(
     fontSize: 20.sp,
-    // color: AppColors.blackColor,
+    // color: AppColors.textPrimary,
     fontWeight: FontWeight.bold,
     fontFamily: 'Alexandria',
   );
 
-  static TextStyle grey3Bold12 = TextStyle(
+  static TextStyle get grey3Bold12 => TextStyle(
     fontSize: 12.sp,
     color: AppColors.mainAppColor,
     fontWeight: FontWeight.bold,
     fontFamily: 'Alexandria',
   );
 
-  static TextStyle blackRegular12 = TextStyle(
+  static TextStyle get blackRegular12 => TextStyle(
     fontSize: 12.sp,
-    // color: AppColors.blackColor,
+    // color: AppColors.textPrimary,
     fontWeight: FontWeight.w300,
     fontFamily: 'Alexandria',
   );
 
-  static TextStyle blueBold20 = TextStyle(
+  static TextStyle get blueBold20 => TextStyle(
     fontSize: 20.sp,
     color: AppColors.mainAppColor,
     fontWeight: FontWeight.bold,
     fontFamily: 'Alexandria',
   );
 
-  static TextStyle semiBlackLight10 = TextStyle(
+  static TextStyle get semiBlackLight10 => TextStyle(
     fontSize: 10.sp,
-    color: AppColors.semiBlackColor,
+    color: AppColors.textPrimary,
     fontWeight: FontWeight.w300,
     fontFamily: 'Alexandria',
   );
 
-  static TextStyle greyLight10 = TextStyle(
+  static TextStyle get greyLight10 => TextStyle(
     fontSize: 10.sp,
-    color: AppColors.greyColor4,
+    color: AppColors.textHint,
     fontWeight: FontWeight.w300,
     fontFamily: 'Alexandria',
   );
 
-  static TextStyle semiBlackLight12 = TextStyle(
+  static TextStyle get semiBlackLight12 => TextStyle(
     fontSize: 12.sp,
-    color: AppColors.semiBlackColor,
+    color: AppColors.textPrimary,
     fontWeight: FontWeight.w300,
     fontFamily: 'Alexandria',
   );
 
-  static TextStyle lightBlue2Regular22 = TextStyle(
+  static TextStyle get lightBlue2Regular22 => TextStyle(
     fontSize: 22.sp,
     color: AppColors.lightBlueColor2,
     fontWeight: FontWeight.w300,
     fontFamily: 'Alexandria',
   );
-  static TextStyle darkRegular18 = TextStyle(
+  static TextStyle get darkRegular18 => TextStyle(
     fontSize: 18.sp,
     color: AppColors.darkTextColor,
     fontWeight: FontWeight.w300,
     fontFamily: 'Alexandria',
   );
-  static TextStyle darkRegular16 = TextStyle(
+  static TextStyle get darkRegular16 => TextStyle(
     fontSize: 16.sp,
     color: AppColors.darkTextColor,
     fontWeight: FontWeight.w300,
     fontFamily: 'Alexandria',
   );
-  static TextStyle darkRegular14 = TextStyle(
+  static TextStyle get darkRegular14 => TextStyle(
     fontSize: 14.sp,
     color: AppColors.darkTextColor,
     fontWeight: FontWeight.w300,
     fontFamily: 'Alexandria',
   );
-  static TextStyle darkRegular12 = TextStyle(
+  static TextStyle get darkRegular12 => TextStyle(
     fontSize: 12.sp,
     color: AppColors.darkTextColor,
     fontWeight: FontWeight.w300,
     fontFamily: 'Alexandria',
   );
-  static TextStyle darkBold12 = TextStyle(
+  static TextStyle get darkBold12 => TextStyle(
     fontSize: 12.sp,
     color: AppColors.darkTextColor,
     fontWeight: FontWeight.w500,
     fontFamily: 'Alexandria',
   );
-  static TextStyle darkBold14 = TextStyle(
+  static TextStyle get darkBold14 => TextStyle(
     fontSize: 14.sp,
     color: AppColors.darkTextColor,
     fontWeight: FontWeight.w500,
     fontFamily: 'Alexandria',
   );
-  static TextStyle darkBold16 = TextStyle(
+  static TextStyle get darkBold16 => TextStyle(
     fontSize: 16.sp,
     color: AppColors.darkTextColor,
     fontWeight: FontWeight.w500,
     fontFamily: 'Alexandria',
   );
-  static TextStyle darkBold18 = TextStyle(
+  static TextStyle get darkBold18 => TextStyle(
     fontSize: 18.sp,
     color: AppColors.darkTextColor,
     fontWeight: FontWeight.w500,
     fontFamily: 'Alexandria',
   );
-  static TextStyle darkBold20 = TextStyle(
+  static TextStyle get darkBold20 => TextStyle(
     fontSize: 20.sp,
     color: AppColors.darkTextColor,
     fontWeight: FontWeight.w700,
     fontFamily: 'Alexandria',
   );
-  static TextStyle orangeBold18 = TextStyle(
+  static TextStyle get orangeBold18 => TextStyle(
     fontSize: 18.sp,
     color: AppColors.orangeColor,
     fontWeight: FontWeight.w500,
     fontFamily: 'Alexandria',
   );
-  static TextStyle orangeBold16 = TextStyle(
+  static TextStyle get orangeBold16 => TextStyle(
     fontSize: 16.sp,
     color: AppColors.orangeColor,
     fontWeight: FontWeight.w500,
     fontFamily: 'Alexandria',
   );
-  static TextStyle orangeBold14 = TextStyle(
+  static TextStyle get orangeBold14 => TextStyle(
     fontSize: 14.sp,
     color: AppColors.orangeColor,
     fontWeight: FontWeight.w500,
     fontFamily: 'Alexandria',
   );
-  static TextStyle orangeBold12 = TextStyle(
+  static TextStyle get orangeBold12 => TextStyle(
     fontSize: 12.sp,
     color: AppColors.orangeColor,
     fontWeight: FontWeight.w500,
     fontFamily: 'Alexandria',
   );
-  static TextStyle orangeRegular12 = TextStyle(
+  static TextStyle get orangeRegular12 => TextStyle(
     fontSize: 12.sp,
     color: AppColors.orangeColor,
     fontWeight: FontWeight.w300,
     fontFamily: 'Alexandria',
   );
-  static TextStyle orangeRegular14 = TextStyle(
+  static TextStyle get orangeRegular14 => TextStyle(
     fontSize: 14.sp,
     color: AppColors.orangeColor,
     fontWeight: FontWeight.w300,
     fontFamily: 'Alexandria',
   );
-  static TextStyle orangeRegular16 = TextStyle(
+  static TextStyle get orangeRegular16 => TextStyle(
     fontSize: 16.sp,
     color: AppColors.orangeColor,
     fontWeight: FontWeight.w300,
     fontFamily: 'Alexandria',
   );
-  static TextStyle orangeRegular18 = TextStyle(
+  static TextStyle get orangeRegular18 => TextStyle(
     fontSize: 18.sp,
     color: AppColors.orangeColor,
     fontWeight: FontWeight.w300,
@@ -282,21 +282,21 @@ class TextStyles {
   );
 
   // Title Styles - للعناوين الكبيرة
-  static TextStyle titleLarge = TextStyle(
+  static TextStyle get titleLarge => TextStyle(
     fontSize: 32.sp,
     color: AppColors.darkTextColor,
     fontWeight: FontWeight.w700,
     fontFamily: 'Alexandria',
   );
 
-  static TextStyle titleMedium = TextStyle(
+  static TextStyle get titleMedium => TextStyle(
     fontSize: 24.sp,
     color: AppColors.darkTextColor,
     fontWeight: FontWeight.w600,
     fontFamily: 'Alexandria',
   );
 
-  static TextStyle titleSmall = TextStyle(
+  static TextStyle get titleSmall => TextStyle(
     fontSize: 20.sp,
     color: AppColors.darkTextColor,
     fontWeight: FontWeight.w600,
@@ -304,21 +304,21 @@ class TextStyles {
   );
 
   // Body Styles - للنصوص الأساسية
-  static TextStyle bodyLarge = TextStyle(
+  static TextStyle get bodyLarge => TextStyle(
     fontSize: 16.sp,
     color: AppColors.darkTextColor,
     fontWeight: FontWeight.w400,
     fontFamily: 'Alexandria',
   );
 
-  static TextStyle bodyMedium = TextStyle(
+  static TextStyle get bodyMedium => TextStyle(
     fontSize: 14.sp,
     color: AppColors.darkTextColor,
     fontWeight: FontWeight.w400,
     fontFamily: 'Alexandria',
   );
 
-  static TextStyle bodySmall = TextStyle(
+  static TextStyle get bodySmall => TextStyle(
     fontSize: 12.sp,
     color: AppColors.darkTextColor,
     fontWeight: FontWeight.w400,
@@ -326,21 +326,21 @@ class TextStyles {
   );
 
   // Headline Styles - للعناوين الرئيسية
-  static TextStyle headlineLarge = TextStyle(
+  static TextStyle get headlineLarge => TextStyle(
     fontSize: 28.sp,
     color: AppColors.darkTextColor,
     fontWeight: FontWeight.w700,
     fontFamily: 'Alexandria',
   );
 
-  static TextStyle headlineMedium = TextStyle(
+  static TextStyle get headlineMedium => TextStyle(
     fontSize: 22.sp,
     color: AppColors.darkTextColor,
     fontWeight: FontWeight.w600,
     fontFamily: 'Alexandria',
   );
 
-  static TextStyle headlineSmall = TextStyle(
+  static TextStyle get headlineSmall => TextStyle(
     fontSize: 18.sp,
     color: AppColors.darkTextColor,
     fontWeight: FontWeight.w600,
@@ -348,21 +348,21 @@ class TextStyles {
   );
 
   // Label Styles - للتسميات والأزرار
-  static TextStyle labelLarge = TextStyle(
+  static TextStyle get labelLarge => TextStyle(
     fontSize: 14.sp,
     color: AppColors.darkTextColor,
     fontWeight: FontWeight.w500,
     fontFamily: 'Alexandria',
   );
 
-  static TextStyle labelMedium = TextStyle(
+  static TextStyle get labelMedium => TextStyle(
     fontSize: 12.sp,
     color: AppColors.darkTextColor,
     fontWeight: FontWeight.w500,
     fontFamily: 'Alexandria',
   );
 
-  static TextStyle labelSmall = TextStyle(
+  static TextStyle get labelSmall => TextStyle(
     fontSize: 10.sp,
     color: AppColors.darkTextColor,
     fontWeight: FontWeight.w500,
@@ -370,21 +370,21 @@ class TextStyles {
   );
 
   // Display Styles - للعناوين الضخمة
-  static TextStyle displayLarge = TextStyle(
+  static TextStyle get displayLarge => TextStyle(
     fontSize: 40.sp,
     color: AppColors.darkTextColor,
     fontWeight: FontWeight.w800,
     fontFamily: 'Alexandria',
   );
 
-  static TextStyle displayMedium = TextStyle(
+  static TextStyle get displayMedium => TextStyle(
     fontSize: 36.sp,
     color: AppColors.darkTextColor,
     fontWeight: FontWeight.w700,
     fontFamily: 'Alexandria',
   );
 
-  static TextStyle displaySmall = TextStyle(
+  static TextStyle get displaySmall => TextStyle(
     fontSize: 30.sp,
     color: AppColors.darkTextColor,
     fontWeight: FontWeight.w700,
@@ -432,7 +432,7 @@ class TextStyles {
   /// hint color and a light weight.
   static TextStyle hintStyle(double fontSize) => TextStyle(
     fontSize: fontSize.sp,
-    color: AppColors.greyColor,
+    color: AppColors.textSecondary,
     fontWeight: FontWeight.w300,
     fontFamily: 'Alexandria',
   );

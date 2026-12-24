@@ -411,6 +411,7 @@ class XServiceLocator {
   - الألوان المحايدة في `AppColors` (`mainAppColor`, `mainLight`, `bg*`, `text*`, `border*` والـ aliases بتاعتهم) **getters** بتتقلب حسب الوضع من `AppPalette.light` / `AppPalette.dark` في `app_colors.dart`. لون جديد بيفرق بين الوضعين → ضيفه في `AppPalette` الاتنين.
   - `AppColorsScope` في `MaterialApp.builder` هو اللي بيظبط `AppColors.isDark` وبيعيد بناء الشاشات لما الوضع يتغيّر. **متغيّرش `isDark` يدوي.**
   - الألوان دي مش `const`، فـ **ممنوع** تتحط جوه `const` widget أو كقيمة default لـ parameter — استخدم `Color? color` و `color ?? AppColors.textPrimary`.
+  - أي style أو لون متخزّن `static` لازم يبقى **getter** (`static TextStyle get x =>`) مش field (`static TextStyle x =`) — الـ field بيتحسب مرة واحدة ويفضل بلون الوضع الفاتح.
   - الثيمين معمولين من `AppTheme._build(palette)` واحدة؛ أي تعديل في شكل عنصر بيتعمل هناك ويتطبّق على الوضعين.
   - **ممنوع** `Colors.white` / `Colors.black` كخلفية كارت أو لون نص عادي — استخدم `AppColors.bgSecondary` و `AppColors.textPrimary`. الأبيض مسموح بس فوق خلفية ملوّنة (header، زرار) أو ورا اللوجو.
 

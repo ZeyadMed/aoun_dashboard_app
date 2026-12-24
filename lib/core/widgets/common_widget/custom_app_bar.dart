@@ -18,7 +18,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final Color? backgroundColor;
 
   /// لون زرار الرجوع والأيقونات. الثيم العام بيخليهم أبيض (للـ AppBar
-  /// الأزرق)، والـ AppBar ده خلفيته بيضا، فالافتراضي [AppColors.mainAppColor].
+  /// الملوّن)، والـ AppBar ده خلفيته بلون الكارت، فالافتراضي [AppColors.mainAppColor].
   final Color? foregroundColor;
   final TextStyle? titleStyle;
   final PreferredSizeWidget? bottom;
@@ -32,7 +32,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         text: title ?? "Not Found".tr(),
         style: titleStyle ?? TextStyles.darkBold20,
       ),
-      backgroundColor: backgroundColor ?? Colors.white,
+      backgroundColor: backgroundColor ?? AppColors.bgSecondary,
       foregroundColor: foregroundColor ?? AppColors.mainAppColor,
       forceMaterialTransparency: true,
       elevation: 0,

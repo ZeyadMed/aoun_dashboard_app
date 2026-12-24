@@ -42,8 +42,9 @@ class PurchaseInvoicesListScreen extends StatelessWidget {
         ),
         if (permissions.canViewPurchaseInvoicesSummary)
           BlocProvider<PurchaseInvoicesSummaryBloc>(
-            create: (_) => getIt<PurchaseInvoicesSummaryBloc>()
-              ..add(const LoadPurchaseInvoicesSummaryEvent()),
+            create: (_) =>
+                getIt<PurchaseInvoicesSummaryBloc>()
+                  ..add(const LoadPurchaseInvoicesSummaryEvent()),
           ),
         // الموردين (فلتر المورد) بيتحمّلوا أول ما الشيت تتفتح.
         BlocProvider<ContractLookupsBloc>(
@@ -71,7 +72,10 @@ class _PurchaseInvoicesListView extends StatelessWidget {
     final showSummary =
         getIt<PermissionsService>().canViewPurchaseInvoicesSummary;
 
-    return PagedSearchListener<PurchaseInvoicesListBloc, PurchaseInvoiceListItem>(
+    return PagedSearchListener<
+      PurchaseInvoicesListBloc,
+      PurchaseInvoiceListItem
+    >(
       child: Scaffold(
         appBar: const CustomAppBar(title: 'purchase_invoices.title'),
         floatingActionButton: const PurchaseInvoicesAddFab(),
@@ -82,22 +86,25 @@ class _PurchaseInvoicesListView extends StatelessWidget {
             ),
             const PurchaseInvoicesFilters(),
             Expanded(
-              child: PagedSearchBody<PurchaseInvoicesListBloc,
-                  PurchaseInvoiceListItem>(
-                emptyTitle: 'purchase_invoices.empty_title'.tr(),
-                emptySubtitle: 'purchase_invoices.empty_sub'.tr(),
-                emptyIcon: Icons.receipt_long_outlined,
-                bottomPadding: 96,
-                header: showSummary
-                    ? const PurchaseInvoicesSummaryCards()
-                    : null,
-                itemBuilder: (context, item) => PurchaseInvoiceCard(
-                  invoice: item,
-                  onTap: () => context.push(
-                    AppRouter.purchaseInvoiceDetailsPath(item.id),
+              child:
+                  PagedSearchBody<
+                    PurchaseInvoicesListBloc,
+                    PurchaseInvoiceListItem
+                  >(
+                    emptyTitle: 'purchase_invoices.empty_title'.tr(),
+                    emptySubtitle: 'purchase_invoices.empty_sub'.tr(),
+                    emptyIcon: Icons.receipt_long_outlined,
+                    bottomPadding: 96,
+                    header: showSummary
+                        ? const PurchaseInvoicesSummaryCards()
+                        : null,
+                    itemBuilder: (context, item) => PurchaseInvoiceCard(
+                      invoice: item,
+                      onTap: () => context.push(
+                        AppRouter.purchaseInvoiceDetailsPath(item.id),
+                      ),
+                    ),
                   ),
-                ),
-              ),
             ),
           ],
         ),
