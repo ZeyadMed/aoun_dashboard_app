@@ -51,7 +51,7 @@ class MovementStyle {
     AppColors.info,
     AppColors.infoLight,
   );
-  static const MovementStyle neutral = MovementStyle(
+  static MovementStyle get neutral => MovementStyle(
     Icons.swap_vert_rounded,
     AppColors.textSecondary,
     AppColors.bgTertiary,

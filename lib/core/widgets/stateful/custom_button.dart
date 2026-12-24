@@ -9,7 +9,7 @@ class CustomButton extends StatelessWidget {
   final String title;
   final Widget? icon;
   final Color iconBackgroundColor;
-  final Color backgroundColor;
+  final Color? backgroundColor;
   final Color? borderColor;
   final Color textColor;
   final double borderRadius;
@@ -25,7 +25,7 @@ class CustomButton extends StatelessWidget {
     super.key,
     this.title = "",
     this.icon,
-    this.backgroundColor = AppColors.primaryColor,
+    this.backgroundColor,
     this.textColor = Colors.white,
     this.borderRadius = 9.0,
     this.padding = const EdgeInsets.all(15),
@@ -41,6 +41,7 @@ class CustomButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final backgroundColor = this.backgroundColor ?? AppColors.primaryColor;
     return GestureDetector(
       onTap: onPressed,
       child: Container(

@@ -79,15 +79,16 @@ class _Total extends StatelessWidget {
   const _Total({
     required this.label,
     required this.value,
-    this.color = AppColors.textPrimary,
+    this.color,
   });
 
   final String label;
   final num value;
-  final Color color;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
+    final color = this.color ?? AppColors.textPrimary;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,

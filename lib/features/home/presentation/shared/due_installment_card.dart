@@ -67,7 +67,7 @@ class DueInstallmentCard extends StatelessWidget {
               SizedBox(height: 10.h),
               _AmountRow(item: item),
               SizedBox(height: 10.h),
-              const Divider(height: 1, color: AppColors.border),
+              Divider(height: 1, color: AppColors.border),
               SizedBox(height: 8.h),
               _Footer(item: item, onCollect: onCollect),
             ],
@@ -127,7 +127,7 @@ class _ProductRow extends StatelessWidget {
                   minHeight: 5.r,
                   backgroundColor: AppColors.bgTertiary,
                   valueColor:
-                      const AlwaysStoppedAnimation(AppColors.mainAppColor),
+                      AlwaysStoppedAnimation(AppColors.mainAppColor),
                 ),
               ),
             ),

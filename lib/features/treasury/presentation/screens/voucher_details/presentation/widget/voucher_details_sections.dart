@@ -70,7 +70,7 @@ class VoucherAllocationsSection extends StatelessWidget {
             for (var i = 0; i < allocations.length; i++) ...[
               _AllocationRow(allocation: allocations[i]),
               if (i < allocations.length - 1)
-                const Divider(height: 1, color: AppColors.border),
+                Divider(height: 1, color: AppColors.border),
             ],
           ],
         ),

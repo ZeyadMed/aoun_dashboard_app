@@ -13,17 +13,18 @@ class OwnershipBar extends StatelessWidget {
     required this.label,
     required this.amount,
     required this.percentage,
-    this.color = AppColors.mainAppColor,
+    this.color,
   });
 
   /// نص مترجم جاهز.
   final String label;
   final num amount;
   final num percentage;
-  final Color color;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
+    final color = this.color ?? AppColors.mainAppColor;
     final ratio = (percentage / 100).clamp(0, 1).toDouble();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

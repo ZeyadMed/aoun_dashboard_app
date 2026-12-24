@@ -9,7 +9,7 @@ class SegmentedCircularIndicator extends StatelessWidget {
   final int itemCount;
   final double size;
   final double strokeWidth;
-  final Color activeColor;
+  final Color? activeColor;
   final Color inactiveColor;
   final VoidCallback? onTap;
 
@@ -19,13 +19,14 @@ class SegmentedCircularIndicator extends StatelessWidget {
     required this.itemCount,
     this.size = 30.0,
     this.strokeWidth = 8.0,
-    this.activeColor = AppColors.primaryColor,
+    this.activeColor,
     this.inactiveColor = const Color(0xFFF0EDE8),
     this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
+    final activeColor = this.activeColor ?? AppColors.primaryColor;
     return SizedBox(
       height: size,
       width: size,

@@ -29,7 +29,7 @@ class AppEmptyView extends StatelessWidget {
             Container(
               width: 80.r,
               height: 80.r,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 color: AppColors.mainLight,
                 shape: BoxShape.circle,
               ),

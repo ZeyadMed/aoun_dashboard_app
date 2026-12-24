@@ -83,7 +83,7 @@ class StockAlertCard extends StatelessWidget {
                 ),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: AppColors.mainAppColor,
-                  side: const BorderSide(color: AppColors.mainAppColor),
+                  side: BorderSide(color: AppColors.mainAppColor),
                   padding: EdgeInsets.symmetric(
                     horizontal: 14.w,
                     vertical: 6.h,

@@ -86,7 +86,7 @@ class _PaymentTypeSelector extends StatelessWidget {
             selectedBackgroundColor: AppColors.mainLight,
             selectedForegroundColor: AppColors.mainAppColor,
             foregroundColor: AppColors.textSecondary,
-            side: const BorderSide(color: AppColors.border),
+            side: BorderSide(color: AppColors.border),
             textStyle: AppTextTheme.body2.copyWith(fontWeight: FontWeight.w600),
             minimumSize: Size(0, 44.h),
             shape: RoundedRectangleBorder(

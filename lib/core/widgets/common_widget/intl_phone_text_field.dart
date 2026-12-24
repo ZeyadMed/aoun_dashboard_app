@@ -25,7 +25,7 @@ class IntelPhoneTextField extends StatelessWidget {
     return IntlPhoneField(
       decoration: InputDecoration(
         hintText: hintText ?? '01xxxxxxxxx',
-        hintStyle: const TextStyle(
+        hintStyle: TextStyle(
           color: AppColors.hintTextColor,
           fontSize: 14,
           fontWeight: FontWeight.w400,

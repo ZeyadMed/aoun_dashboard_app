@@ -9,10 +9,10 @@ import '../../../../shared/treasury_widgets.dart';
 import 'separation_section.dart';
 
 /// مبلغ على نهاية السطر، أحمر لو سالب.
-Widget _money(num value, {Color positive = AppColors.textPrimary}) =>
+Widget _money(num value, {Color? positive}) =>
     SignedMoneyText(
       value,
-      positiveColor: positive,
+      positiveColor: positive ?? AppColors.textPrimary,
       alignment: AlignmentDirectional.centerEnd,
       style: AppTextTheme.body2.copyWith(fontWeight: FontWeight.w700),
     );

@@ -56,7 +56,7 @@ class ContractPaymentSummary extends StatelessWidget {
         value: installmentPlanText(calc, controller.installmentsCountValue),
         valueColor: calc.hasNegativeLastInstallment ? AppColors.error : null,
       ),
-      const Divider(height: 1, color: AppColors.borderDark),
+      Divider(height: 1, color: AppColors.borderDark),
       ContractSummaryRow(
         label: 'contracts.total'.tr(),
         value: AppFormat.money(calc.total),
@@ -89,7 +89,7 @@ class ContractPaymentSummary extends StatelessWidget {
           label: 'contracts.remainder_date'.tr(),
           value: AppFormat.date(controller.remainderDate),
         ),
-      const Divider(height: 1, color: AppColors.borderDark),
+      Divider(height: 1, color: AppColors.borderDark),
       ContractSummaryRow(
         label: 'contracts.total'.tr(),
         value: AppFormat.money(calc.total),

@@ -110,7 +110,7 @@ class PurchaseInvoiceFormBottomBar extends StatelessWidget {
                             : () => _submit(context, draft: true),
                         style: OutlinedButton.styleFrom(
                           foregroundColor: AppColors.mainAppColor,
-                          side: const BorderSide(color: AppColors.mainAppColor),
+                          side: BorderSide(color: AppColors.mainAppColor),
                           minimumSize: Size.fromHeight(48.h),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12.r),

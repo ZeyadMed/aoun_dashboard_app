@@ -31,7 +31,7 @@ class ContractFormNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DecoratedBox(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.bgSecondary,
         border: Border(top: BorderSide(color: AppColors.border)),
       ),
@@ -95,7 +95,7 @@ class _BackButton extends StatelessWidget {
       onPressed: onPressed,
       style: OutlinedButton.styleFrom(
         minimumSize: Size(0, 52.h),
-        side: const BorderSide(color: AppColors.borderDark),
+        side: BorderSide(color: AppColors.borderDark),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(14.r),
         ),

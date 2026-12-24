@@ -49,7 +49,7 @@ class _InvoiceTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final shape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(14.r),
-      side: const BorderSide(color: AppColors.border),
+      side: BorderSide(color: AppColors.border),
     );
 
     return Opacity(

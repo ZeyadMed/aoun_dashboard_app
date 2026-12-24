@@ -89,7 +89,7 @@ class _CustomtextfieldState extends State<Customtextfield> {
       builder: (BuildContext context, Widget? child) {
         return Theme(
           data: ThemeData(
-            colorScheme: const ColorScheme.light(primary: AppColors.primaryColor),
+            colorScheme: ColorScheme.light(primary: AppColors.primaryColor),
           ),
           child: child!,
         );
@@ -181,7 +181,7 @@ class _CustomtextfieldState extends State<Customtextfield> {
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(widget.borderRadious ?? 9.r),
-              borderSide: const BorderSide(
+              borderSide: BorderSide(
                 color: AppColors.primaryColor,
                 width: 0.5,
               ),

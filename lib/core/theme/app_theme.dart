@@ -6,176 +6,197 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'app_colors.dart';
 import 'app_text_theme.dart';
 
+/// الثيمين الفاتح والغامق معمولين من نفس الدالة بـ [AppPalette] مختلفة،
+/// فأي تعديل في شكل عنصر بيتطبّق على الوضعين.
 abstract interface class AppTheme {
-  static ThemeData get light => ThemeData(
-    brightness: Brightness.light,
-    useMaterial3: true,
-    primaryColor: AppColors.mainAppColor,
-    colorScheme: ColorScheme.fromSeed(
-      seedColor: AppColors.mainAppColor,
-      primary: AppColors.mainAppColor,
-      secondary: AppColors.secondaryColor,
-      surface: AppColors.bgSecondary,
-      error: AppColors.error,
-      onPrimary: Colors.white,
-      onSecondary: Colors.white,
-      onSurface: AppColors.textPrimary,
-      onError: Colors.white,
-    ),
-    scaffoldBackgroundColor: AppColors.bgPrimary,
-    appBarTheme: AppBarTheme(
-      backgroundColor: AppColors.mainAppColor,
-      systemOverlayStyle: const SystemUiOverlayStyle(
-        statusBarColor: Colors.transparent,
-        statusBarIconBrightness: Brightness.light,
+  static ThemeData get light => _build(AppPalette.light, Brightness.light);
+
+  static ThemeData get dark => _build(AppPalette.dark, Brightness.dark);
+
+  static ThemeData _build(AppPalette p, Brightness brightness) {
+    final bool isDark = brightness == Brightness.dark;
+
+    // AppTextTheme بيقرا لون الوضع الحالي، فهنا بنثبّت لون الثيم ده بالظبط.
+    TextStyle primary(TextStyle s) => s.copyWith(color: p.textPrimary);
+    TextStyle secondary(TextStyle s) => s.copyWith(color: p.textSecondary);
+
+    final Color appBarColor = isDark ? p.bgSecondary : p.primary;
+
+    return ThemeData(
+      brightness: brightness,
+      useMaterial3: true,
+      primaryColor: p.primary,
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: p.primary,
+        brightness: brightness,
+        primary: p.primary,
+        secondary: AppColors.secondaryColor,
+        surface: p.bgSecondary,
+        error: AppColors.error,
+        onPrimary: Colors.white,
+        onSecondary: Colors.white,
+        onSurface: p.textPrimary,
+        onSurfaceVariant: p.textSecondary,
+        onError: Colors.white,
+        outline: p.borderDark,
+        outlineVariant: p.border,
+        // الدايالوج والـ bottom sheet والقوايم بتاخد ألوانها من دول.
+        surfaceContainerLowest: isDark ? p.bgPrimary : null,
+        surfaceContainerLow: isDark ? p.bgSecondary : null,
+        surfaceContainer: isDark ? p.bgSecondary : null,
+        surfaceContainerHigh: isDark ? p.bgTertiary : null,
+        surfaceContainerHighest: isDark ? p.bgTertiary : null,
       ),
-      titleTextStyle: AppTextTheme.h3.copyWith(color: Colors.white),
-      foregroundColor: Colors.white,
-      elevation: 0,
-      centerTitle: true,
-    ),
-    fontFamily: 'Alexandria',
-    textTheme: TextTheme(
-      bodyLarge: AppTextTheme.bodyLarge,
-      bodyMedium: AppTextTheme.bodyMedium,
-      bodySmall: AppTextTheme.bodySmall,
-      labelLarge: AppTextTheme.labelLarge,
-      labelMedium: AppTextTheme.labelMedium,
-      labelSmall: AppTextTheme.labelSmall,
-      titleLarge: AppTextTheme.titleLarge,
-      titleMedium: AppTextTheme.titleMedium,
-      titleSmall: AppTextTheme.titleSmall,
-      displayLarge: AppTextTheme.displayLarge,
-      displayMedium: AppTextTheme.displayMedium,
-      displaySmall: AppTextTheme.displaySmall,
-      headlineLarge: AppTextTheme.headlineLarge,
-      headlineMedium: AppTextTheme.headlineMedium,
-      headlineSmall: AppTextTheme.headlineSmall,
-    ),
-    elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: AppColors.mainAppColor,
+      scaffoldBackgroundColor: p.bgPrimary,
+      appBarTheme: AppBarTheme(
+        backgroundColor: appBarColor,
+        surfaceTintColor: Colors.transparent,
+        systemOverlayStyle: const SystemUiOverlayStyle(
+          statusBarColor: Colors.transparent,
+          statusBarIconBrightness: Brightness.light,
+          statusBarBrightness: Brightness.dark,
+        ),
+        titleTextStyle: AppTextTheme.h3.copyWith(color: Colors.white),
         foregroundColor: Colors.white,
-        minimumSize: Size(double.infinity, 50.h),
         elevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(14.r),
-        ),
-        textStyle: AppTextTheme.button,
+        centerTitle: true,
       ),
-    ),
-    outlinedButtonTheme: OutlinedButtonThemeData(
-      style: OutlinedButton.styleFrom(
-        foregroundColor: AppColors.mainAppColor,
-        side: const BorderSide(color: AppColors.mainAppColor),
-        minimumSize: Size(double.infinity, 50.h),
+      fontFamily: 'Alexandria',
+      textTheme: TextTheme(
+        bodyLarge: primary(AppTextTheme.bodyLarge),
+        bodyMedium: primary(AppTextTheme.bodyMedium),
+        bodySmall: primary(AppTextTheme.bodySmall),
+        labelLarge: primary(AppTextTheme.labelLarge),
+        labelMedium: primary(AppTextTheme.labelMedium),
+        labelSmall: primary(AppTextTheme.labelSmall),
+        titleLarge: primary(AppTextTheme.titleLarge),
+        titleMedium: primary(AppTextTheme.titleMedium),
+        titleSmall: primary(AppTextTheme.titleSmall),
+        displayLarge: primary(AppTextTheme.displayLarge),
+        displayMedium: primary(AppTextTheme.displayMedium),
+        displaySmall: primary(AppTextTheme.displaySmall),
+        headlineLarge: primary(AppTextTheme.headlineLarge),
+        headlineMedium: primary(AppTextTheme.headlineMedium),
+        headlineSmall: primary(AppTextTheme.headlineSmall),
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: p.primary,
+          foregroundColor: Colors.white,
+          minimumSize: Size(double.infinity, 50.h),
+          elevation: 0,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14.r),
+          ),
+          textStyle: AppTextTheme.button,
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: p.primary,
+          side: BorderSide(color: p.primary),
+          minimumSize: Size(double.infinity, 50.h),
+          elevation: 0,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14.r),
+          ),
+          textStyle: AppTextTheme.button.copyWith(color: p.primary),
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: p.primary,
+          textStyle: AppTextTheme.labelMedium.copyWith(color: p.primary),
+        ),
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: p.bgSecondary,
+        contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+        hintStyle: AppTextTheme.bodySmall.copyWith(color: p.textHint),
+        labelStyle: AppTextTheme.bodySmall.copyWith(color: p.textSecondary),
+        errorStyle: AppTextTheme.caption.copyWith(color: AppColors.error),
+        prefixIconColor: p.textSecondary,
+        suffixIconColor: p.textSecondary,
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12.r),
+          borderSide: BorderSide(color: p.border, width: 1.5),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12.r),
+          borderSide: BorderSide(color: p.border, width: 1.5),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12.r),
+          borderSide: BorderSide(color: p.primary, width: 1.5),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12.r),
+          borderSide: const BorderSide(color: AppColors.error, width: 1.5),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12.r),
+          borderSide: const BorderSide(color: AppColors.error, width: 2),
+        ),
+      ),
+      cardTheme: CardThemeData(
+        color: p.bgSecondary,
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
+        clipBehavior: Clip.antiAlias,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(14.r),
+          borderRadius: BorderRadius.circular(12.r),
+          side: BorderSide(color: p.border, width: 1),
         ),
-        textStyle: AppTextTheme.button.copyWith(color: AppColors.mainAppColor),
+        margin: EdgeInsets.zero,
       ),
-    ),
-    textButtonTheme: TextButtonThemeData(
-      style: TextButton.styleFrom(
-        foregroundColor: AppColors.mainAppColor,
-        textStyle: AppTextTheme.labelMedium.copyWith(
-          color: AppColors.mainAppColor,
-        ),
+      dividerTheme: DividerThemeData(color: p.border, space: 1, thickness: 1),
+      dialogTheme: DialogThemeData(
+        backgroundColor: p.bgSecondary,
+        surfaceTintColor: Colors.transparent,
+        titleTextStyle: primary(AppTextTheme.h4),
+        contentTextStyle: secondary(AppTextTheme.body2),
       ),
-    ),
-    inputDecorationTheme: InputDecorationTheme(
-      filled: true,
-      fillColor: AppColors.bgSecondary,
-      contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
-      hintStyle: AppTextTheme.bodySmall.copyWith(color: AppColors.textHint),
-      errorStyle: AppTextTheme.caption.copyWith(color: AppColors.error),
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12.r),
-        borderSide: const BorderSide(color: AppColors.border, width: 1.5),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: p.bgSecondary,
+        modalBackgroundColor: p.bgSecondary,
+        surfaceTintColor: Colors.transparent,
+        dragHandleColor: p.borderDark,
       ),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12.r),
-        borderSide: const BorderSide(color: AppColors.border, width: 1.5),
+      popupMenuTheme: PopupMenuThemeData(
+        color: p.bgSecondary,
+        surfaceTintColor: Colors.transparent,
+        textStyle: primary(AppTextTheme.body2),
       ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12.r),
-        borderSide: const BorderSide(color: AppColors.mainAppColor, width: 1.5),
+      listTileTheme: ListTileThemeData(
+        iconColor: p.textSecondary,
+        textColor: p.textPrimary,
       ),
-      errorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12.r),
-        borderSide: const BorderSide(color: AppColors.error, width: 1.5),
+      bottomNavigationBarTheme: BottomNavigationBarThemeData(
+        backgroundColor: p.bgSecondary,
+        selectedItemColor: p.primary,
+        unselectedItemColor: p.textHint,
+        type: BottomNavigationBarType.fixed,
+        elevation: 0,
+        selectedLabelStyle: secondary(AppTextTheme.caption)
+            .copyWith(fontWeight: FontWeight.w700),
+        unselectedLabelStyle: secondary(AppTextTheme.caption),
       ),
-      focusedErrorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12.r),
-        borderSide: const BorderSide(color: AppColors.error, width: 2),
-      ),
-    ),
-    cardTheme: CardThemeData(
-      color: AppColors.bgSecondary,
-      elevation: 0,
-      clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12.r),
-        side: const BorderSide(color: AppColors.border, width: 1),
-      ),
-      margin: EdgeInsets.zero,
-    ),
-    dividerTheme: const DividerThemeData(
-      color: AppColors.border,
-      space: 1,
-      thickness: 1,
-    ),
-    bottomNavigationBarTheme: BottomNavigationBarThemeData(
-      backgroundColor: AppColors.bgSecondary,
-      selectedItemColor: AppColors.mainAppColor,
-      unselectedItemColor: AppColors.textHint,
-      type: BottomNavigationBarType.fixed,
-      elevation: 0,
-      selectedLabelStyle: AppTextTheme.caption.copyWith(
-        fontWeight: FontWeight.w700,
-      ),
-      unselectedLabelStyle: AppTextTheme.caption,
-    ),
-    iconTheme: const IconThemeData(color: AppColors.textPrimary),
-  );
+      iconTheme: IconThemeData(color: p.textPrimary),
+    );
+  }
 
-  static ThemeData get dark => ThemeData(
-    brightness: Brightness.dark,
-    useMaterial3: true,
-    primaryColor: AppColors.mainAppColor,
-    colorScheme: const ColorScheme.dark(
-      primary: AppColors.mainAppColor,
-      secondary: AppColors.secondaryColor,
-      surface: Color(0xFF1E1E1E),
-      error: AppColors.error,
-    ),
-    scaffoldBackgroundColor: const Color(0xFF121212),
-    appBarTheme: AppBarTheme(
-      backgroundColor: const Color(0xFF1E1E1E),
-      systemOverlayStyle: const SystemUiOverlayStyle(
-        statusBarColor: Colors.transparent,
-        statusBarIconBrightness: Brightness.light,
-      ),
-      titleTextStyle: AppTextTheme.h3.copyWith(color: Colors.white),
-      foregroundColor: Colors.white,
-      elevation: 0,
-    ),
-    fontFamily: 'Alexandria',
-    iconTheme: const IconThemeData(color: Colors.white),
-  );
-
-  static CupertinoThemeData get cupertinoLight => const CupertinoThemeData(
+  static CupertinoThemeData get cupertinoLight => CupertinoThemeData(
     brightness: Brightness.light,
-    primaryColor: AppColors.mainAppColor,
-    scaffoldBackgroundColor: AppColors.bgPrimary,
-    barBackgroundColor: Colors.white,
+    primaryColor: AppPalette.light.primary,
+    scaffoldBackgroundColor: AppPalette.light.bgPrimary,
+    barBackgroundColor: AppPalette.light.bgSecondary,
   );
 
-  static CupertinoThemeData get cupertinoDark => const CupertinoThemeData(
+  static CupertinoThemeData get cupertinoDark => CupertinoThemeData(
     brightness: Brightness.dark,
-    primaryColor: AppColors.mainAppColor,
-    scaffoldBackgroundColor: Color(0xFF121212),
-    barBackgroundColor: Color(0xFF1E1E1E),
+    primaryColor: AppPalette.dark.primary,
+    scaffoldBackgroundColor: AppPalette.dark.bgPrimary,
+    barBackgroundColor: AppPalette.dark.bgSecondary,
   );
 }

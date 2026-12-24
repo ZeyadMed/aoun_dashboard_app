@@ -19,7 +19,7 @@ class VoucherGroupLinesList extends StatelessWidget {
         for (var i = 0; i < lines.length; i++) ...[
           _GroupLineRow(line: lines[i]),
           if (i < lines.length - 1)
-            const Divider(height: 1, color: AppColors.border),
+            Divider(height: 1, color: AppColors.border),
         ],
       ],
     );

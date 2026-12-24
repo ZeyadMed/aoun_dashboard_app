@@ -83,7 +83,7 @@ class PurchaseInvoiceBottomActions extends StatelessWidget {
               ),
               style: OutlinedButton.styleFrom(
                 minimumSize: Size.fromHeight(52.h),
-                side: const BorderSide(color: AppColors.mainAppColor),
+                side: BorderSide(color: AppColors.mainAppColor),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(14.r),
                 ),
@@ -147,7 +147,7 @@ class PurchaseInvoiceBottomActions extends StatelessWidget {
           horizontal: context.contentHorizontalPadding(16.w),
           vertical: 10.h,
         ),
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           color: AppColors.bgSecondary,
           border: Border(top: BorderSide(color: AppColors.border)),
         ),

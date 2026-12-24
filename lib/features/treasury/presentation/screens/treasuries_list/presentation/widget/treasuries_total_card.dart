@@ -29,7 +29,7 @@ class TreasuriesTotalCard extends StatelessWidget {
         children: [
           Container(
             padding: EdgeInsets.all(10.w),
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: AppColors.mainLight,
               shape: BoxShape.circle,
             ),

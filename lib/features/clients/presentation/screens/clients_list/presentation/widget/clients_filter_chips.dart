@@ -51,16 +51,17 @@ class _Chip extends StatelessWidget {
     required this.label,
     required this.selected,
     required this.onTap,
-    this.selectedColor = AppColors.mainAppColor,
+    this.selectedColor,
   });
 
   final String label;
   final bool selected;
   final VoidCallback onTap;
-  final Color selectedColor;
+  final Color? selectedColor;
 
   @override
   Widget build(BuildContext context) {
+    final selectedColor = this.selectedColor ?? AppColors.mainAppColor;
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(20.r),

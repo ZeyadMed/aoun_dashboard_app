@@ -407,7 +407,12 @@ class XServiceLocator {
 - النصوص: `AppTextTheme` في [app_text_theme.dart](lib/core/theme/app_text_theme.dart) — `h1`...`h4`, `body1`, `body2`, `caption`, `button`. كلها معمولة بـ `.sp` بالفعل.
 - **ممنوع** `TextStyle(fontSize: 16)` من الصفر. استخدم `AppTextTheme.body1.copyWith(...)`.
 - الخط: `Alexandria`.
-- داعم للـ dark mode: `context.isDarkMode` و `AppTheme.light` / `AppTheme.dark`.
+- **الـ dark mode** (كحلي مش أسود):
+  - الألوان المحايدة في `AppColors` (`mainAppColor`, `mainLight`, `bg*`, `text*`, `border*` والـ aliases بتاعتهم) **getters** بتتقلب حسب الوضع من `AppPalette.light` / `AppPalette.dark` في `app_colors.dart`. لون جديد بيفرق بين الوضعين → ضيفه في `AppPalette` الاتنين.
+  - `AppColorsScope` في `MaterialApp.builder` هو اللي بيظبط `AppColors.isDark` وبيعيد بناء الشاشات لما الوضع يتغيّر. **متغيّرش `isDark` يدوي.**
+  - الألوان دي مش `const`، فـ **ممنوع** تتحط جوه `const` widget أو كقيمة default لـ parameter — استخدم `Color? color` و `color ?? AppColors.textPrimary`.
+  - الثيمين معمولين من `AppTheme._build(palette)` واحدة؛ أي تعديل في شكل عنصر بيتعمل هناك ويتطبّق على الوضعين.
+  - **ممنوع** `Colors.white` / `Colors.black` كخلفية كارت أو لون نص عادي — استخدم `AppColors.bgSecondary` و `AppColors.textPrimary`. الأبيض مسموح بس فوق خلفية ملوّنة (header، زرار) أو ورا اللوجو.
 
 ---
 

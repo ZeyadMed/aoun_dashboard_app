@@ -46,18 +46,19 @@ class InventoryFigure extends StatelessWidget {
     super.key,
     required this.label,
     required this.value,
-    this.color = AppColors.textPrimary,
+    this.color,
     this.alignment = CrossAxisAlignment.start,
   });
 
   /// نص مترجم جاهز.
   final String label;
   final String value;
-  final Color color;
+  final Color? color;
   final CrossAxisAlignment alignment;
 
   @override
   Widget build(BuildContext context) {
+    final color = this.color ?? AppColors.textPrimary;
     return Column(
       crossAxisAlignment: alignment,
       mainAxisSize: MainAxisSize.min,

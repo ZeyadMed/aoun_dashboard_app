@@ -51,7 +51,7 @@ class _ContractSchedulePreviewState extends State<ContractSchedulePreview> {
         Column(
           children: [
             for (var i = 0; i < visible.length; i++) ...[
-              if (i > 0) const Divider(height: 1, color: AppColors.border),
+              if (i > 0) Divider(height: 1, color: AppColors.border),
               _ScheduleRow(
                 installment: visible[i],
                 highlighted: widget.highlightLast &&

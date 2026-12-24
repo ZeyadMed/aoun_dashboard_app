@@ -33,7 +33,7 @@ class ContractItemsStep extends StatelessWidget {
           onPressed: controller.addItem,
           style: OutlinedButton.styleFrom(
             minimumSize: Size(double.infinity, 46.h),
-            side: const BorderSide(color: AppColors.mainAppColor),
+            side: BorderSide(color: AppColors.mainAppColor),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12.r),
             ),

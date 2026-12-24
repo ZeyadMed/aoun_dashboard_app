@@ -93,7 +93,7 @@ class BalanceSection extends StatelessWidget {
                 style: AppTextTheme.caption,
               ),
         children: [
-          const Divider(height: 1, color: AppColors.border),
+          Divider(height: 1, color: AppColors.border),
           if (lines.isEmpty)
             Padding(
               padding: EdgeInsets.all(14.w),

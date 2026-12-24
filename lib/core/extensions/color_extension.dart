@@ -53,7 +53,7 @@ extension HexColor on Color {
   static Color get darkSecondaryColor => fromHex("#A0410F");
 
   static Color get backgroundColor => fromHex("#C5C8CC");
-  static Color get darkBackgroundColor => fromHex("#1E1E1E");
+  static Color get darkBackgroundColor => fromHex("#1A2942"); // كحلي — زي كروت الوضع الغامق
   static Color get errorColor => fromHex("#FF0000");
 
   static Color get greyColor => fromHex("#6B7280");

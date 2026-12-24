@@ -18,9 +18,9 @@ class CustomHeaderAppbar extends StatelessWidget
     final isRtl = Directionality.of(context) == TextDirection.rtl;
 
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.primaryColor,
-        borderRadius: BorderRadius.only(
+        borderRadius: const BorderRadius.only(
           bottomLeft: Radius.circular(20),
           bottomRight: Radius.circular(20),
         ),

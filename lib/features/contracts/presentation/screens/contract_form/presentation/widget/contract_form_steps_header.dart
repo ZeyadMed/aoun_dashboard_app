@@ -25,7 +25,7 @@ class ContractFormStepsHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 10.h),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.bgSecondary,
         border: Border(bottom: BorderSide(color: AppColors.border)),
       ),

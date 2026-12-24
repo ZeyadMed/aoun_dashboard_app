@@ -94,7 +94,7 @@ class CollectReceiptActions extends StatelessWidget {
             style: OutlinedButton.styleFrom(
               foregroundColor: AppColors.mainAppColor,
               minimumSize: Size(double.infinity, 50.h),
-              side: const BorderSide(color: AppColors.mainAppColor),
+              side: BorderSide(color: AppColors.mainAppColor),
               shape: shape,
             ),
             icon: Icon(Icons.picture_as_pdf_outlined, size: 20.sp),

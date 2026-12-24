@@ -72,7 +72,7 @@ class CustomPhoneField extends StatelessWidget {
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
-            borderSide: const BorderSide(color: AppColors.primaryColor, width: 0.5),
+            borderSide: BorderSide(color: AppColors.primaryColor, width: 0.5),
           ),
           errorBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),

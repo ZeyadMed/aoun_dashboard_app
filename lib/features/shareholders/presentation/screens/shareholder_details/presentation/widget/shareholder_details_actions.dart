@@ -38,7 +38,7 @@ class ShareholderDetailsActions extends StatelessWidget {
           horizontal,
           10.h,
         ),
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           color: AppColors.bgSecondary,
           border: Border(top: BorderSide(color: AppColors.border)),
         ),
@@ -52,7 +52,7 @@ class ShareholderDetailsActions extends StatelessWidget {
                 ),
                 style: OutlinedButton.styleFrom(
                   minimumSize: Size(0, 46.h),
-                  side: const BorderSide(color: AppColors.mainAppColor),
+                  side: BorderSide(color: AppColors.mainAppColor),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12.r),
                   ),

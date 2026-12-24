@@ -13,7 +13,7 @@ class SupplierStatTile extends StatelessWidget {
     required this.label,
     required this.value,
     required this.icon,
-    this.color = AppColors.mainAppColor,
+    this.color,
     this.emphasized = false,
   });
 
@@ -21,13 +21,14 @@ class SupplierStatTile extends StatelessWidget {
   final String label;
   final String value;
   final IconData icon;
-  final Color color;
+  final Color? color;
 
   /// الكارت الأهم (المتبقي) — خط أكبر وخلفية ملوّنة.
   final bool emphasized;
 
   @override
   Widget build(BuildContext context) {
+    final color = this.color ?? AppColors.mainAppColor;
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
       decoration: BoxDecoration(

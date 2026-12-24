@@ -225,15 +225,16 @@ class _MenuRow extends StatelessWidget {
   const _MenuRow({
     required this.icon,
     required this.label,
-    this.color = AppColors.textPrimary,
+    this.color,
   });
 
   final IconData icon;
   final String label;
-  final Color color;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
+    final color = this.color ?? AppColors.textPrimary;
     return Row(
       children: [
         Icon(icon, size: 20.sp, color: color),

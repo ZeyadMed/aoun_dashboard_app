@@ -127,8 +127,9 @@ class ContractDetailsMenu extends StatelessWidget {
     _MenuAction value,
     IconData icon,
     String label, {
-    Color color = AppColors.textPrimary,
+    Color? color,
   }) {
+    color ??= AppColors.textPrimary;
     return PopupMenuItem<_MenuAction>(
       value: value,
       child: Row(

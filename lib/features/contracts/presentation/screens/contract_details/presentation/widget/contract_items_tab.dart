@@ -93,7 +93,7 @@ class _ItemCard extends StatelessWidget {
           Container(
             width: 36.r,
             height: 36.r,
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: AppColors.mainLight,
               shape: BoxShape.circle,
             ),

@@ -88,7 +88,7 @@ class _SummaryTile extends StatelessWidget {
     this.field,
     this.labelKey,
     this.value, {
-    this.positiveColor = AppColors.textPrimary,
+    this.positiveColor,
     this.highlighted = false,
   });
 
@@ -96,11 +96,12 @@ class _SummaryTile extends StatelessWidget {
   final String field;
   final String labelKey;
   final num value;
-  final Color positiveColor;
+  final Color? positiveColor;
   final bool highlighted;
 
   @override
   Widget build(BuildContext context) {
+    final positiveColor = this.positiveColor ?? AppColors.textPrimary;
     final label = labelKey.tr();
     return ProfitsCard(
       highlighted: highlighted,

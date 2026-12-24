@@ -35,7 +35,7 @@ class InvoiceItemsSection extends StatelessWidget {
               onPressed: controller.addItem,
               style: OutlinedButton.styleFrom(
                 foregroundColor: AppColors.mainAppColor,
-                side: const BorderSide(color: AppColors.mainAppColor),
+                side: BorderSide(color: AppColors.mainAppColor),
                 minimumSize: Size.fromHeight(44.h),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12.r),

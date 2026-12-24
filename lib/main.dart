@@ -7,6 +7,7 @@ import 'package:aoun_dashboard_app/core/internet_connection/offline_screen.dart'
 import 'package:aoun_dashboard_app/core/local_storage/local_storage.dart';
 import 'package:aoun_dashboard_app/core/router/app_router.dart';
 import 'package:aoun_dashboard_app/core/service_locator/init/init.dart';
+import 'package:aoun_dashboard_app/core/theme/app_colors_scope.dart';
 import 'package:aoun_dashboard_app/core/theme/app_theme.dart';
 import 'package:aoun_dashboard_app/core/widgets/common_widget/impersonation_banner.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -23,6 +24,7 @@ Future<void> setupServiceLocator() async {
   await HiveServiceImpl.init();
   await DI.execute();
 }
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await EasyLocalization.ensureInitialized();
@@ -73,6 +75,8 @@ class AounApp extends StatelessWidget {
                     theme: AppTheme.light,
                     darkTheme: AppTheme.dark,
                     themeMode: themeState.themeMode,
+                    // الألوان بتتقلب مرة واحدة (AppColorsScope)، فمن غير انيميشن.
+                    themeAnimationDuration: Duration.zero,
                     scaffoldMessengerKey: scaffoldMessengerKey,
                     routerConfig: appRouter,
                     localizationsDelegates: context.localizationDelegates,
@@ -81,15 +85,17 @@ class AounApp extends StatelessWidget {
                     builder: (context, child) {
                       final media = MediaQuery.of(context)
                           .copyWith(textScaler: TextScaler.noScaling);
-                      return MediaQuery(
-                        data: media,
-                        child: Directionality(
-                          textDirection: ui.TextDirection.rtl,
-                          child: offline
-                              ? const OfflineScreen()
-                              : ImpersonationBanner(
-                                  child: child ?? const SizedBox.shrink(),
-                                ),
+                      return AppColorsScope(
+                        child: MediaQuery(
+                          data: media,
+                          child: Directionality(
+                            textDirection: ui.TextDirection.rtl,
+                            child: offline
+                                ? const OfflineScreen()
+                                : ImpersonationBanner(
+                                    child: child ?? const SizedBox.shrink(),
+                                  ),
+                          ),
                         ),
                       );
                     },
@@ -103,4 +109,3 @@ class AounApp extends StatelessWidget {
     );
   }
 }
-

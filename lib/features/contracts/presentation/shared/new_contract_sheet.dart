@@ -95,7 +95,7 @@ class _TypeOption extends StatelessWidget {
               Container(
                 width: 44.r,
                 height: 44.r,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   color: AppColors.mainLight,
                   shape: BoxShape.circle,
                 ),

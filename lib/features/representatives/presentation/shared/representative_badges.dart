@@ -133,7 +133,7 @@ class RepresentativeStatTile extends StatelessWidget {
     required this.label,
     required this.value,
     required this.icon,
-    this.color = AppColors.textPrimary,
+    this.color,
     this.highlighted = false,
   });
 
@@ -141,13 +141,14 @@ class RepresentativeStatTile extends StatelessWidget {
   final String label;
   final String value;
   final IconData icon;
-  final Color color;
+  final Color? color;
 
   /// خلفية ملونة للرقم المهم (المستحق).
   final bool highlighted;
 
   @override
   Widget build(BuildContext context) {
+    final color = this.color ?? AppColors.textPrimary;
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
       decoration: BoxDecoration(
@@ -214,5 +215,5 @@ class RepresentativeStatGrid extends StatelessWidget {
 }
 
 /// لون الرقم: أحمر لو سالب.
-Color signedColor(num value, {Color positive = AppColors.textPrimary}) =>
-    value < 0 ? AppColors.error : positive;
+Color signedColor(num value, {Color? positive}) =>
+    value < 0 ? AppColors.error : (positive ?? AppColors.textPrimary);

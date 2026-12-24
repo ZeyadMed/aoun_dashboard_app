@@ -140,7 +140,7 @@ class _PartyResults extends StatelessWidget {
                 padding: EdgeInsets.fromLTRB(16.w, 4.h, 16.w, 16.h),
                 itemCount: items.length,
                 separatorBuilder: (_, _) =>
-                    const Divider(height: 1, color: AppColors.border),
+                    Divider(height: 1, color: AppColors.border),
                 itemBuilder: (context, index) => _PartyTile(
                   party: items[index],
                   selected: items[index].id == selectedId,

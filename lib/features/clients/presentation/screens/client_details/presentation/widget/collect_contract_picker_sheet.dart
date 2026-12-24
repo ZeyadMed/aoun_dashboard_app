@@ -86,7 +86,7 @@ class _ContractTile extends StatelessWidget {
               Container(
                 width: 40.r,
                 height: 40.r,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   color: AppColors.mainLight,
                   shape: BoxShape.circle,
                 ),

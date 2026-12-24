@@ -44,7 +44,7 @@ class ProfitsInfoButton extends StatelessWidget {
     super.key,
     required this.field,
     required this.fallbackTitle,
-    this.color = AppColors.textHint,
+    this.color,
   });
 
   /// مسار الحقل بأسماء الـ JSON (`treasuries.profitsTreasury`).
@@ -52,10 +52,11 @@ class ProfitsInfoButton extends StatelessWidget {
 
   /// عنوان الـ sheet لو السيرفر مبعتش شرح (نص مترجم جاهز).
   final String fallbackTitle;
-  final Color color;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
+    final color = this.color ?? AppColors.textHint;
     return InkResponse(
       radius: 18.r,
       onTap: () => ProfitsExplanationSheet.show(
@@ -83,17 +84,18 @@ class ProfitsValueRow extends StatelessWidget {
     required this.label,
     required this.value,
     this.bold = false,
-    this.positiveColor = AppColors.textPrimary,
+    this.positiveColor,
   });
 
   /// نص مترجم جاهز.
   final String label;
   final num value;
   final bool bold;
-  final Color positiveColor;
+  final Color? positiveColor;
 
   @override
   Widget build(BuildContext context) {
+    final positiveColor = this.positiveColor ?? AppColors.textPrimary;
     final style = bold ? AppTextTheme.body1Bold : AppTextTheme.body2;
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 5.h),

@@ -86,7 +86,7 @@ class _ProfitsBarChart extends StatelessWidget {
             gridData: FlGridData(
               drawVerticalLine: false,
               horizontalInterval: maxY / 4,
-              getDrawingHorizontalLine: (_) => const FlLine(
+              getDrawingHorizontalLine: (_) => FlLine(
                 color: AppColors.border,
                 strokeWidth: 1,
                 dashArray: [4, 4],

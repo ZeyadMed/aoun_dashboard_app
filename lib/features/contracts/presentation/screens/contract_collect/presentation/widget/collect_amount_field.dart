@@ -58,7 +58,7 @@ class CollectAmountField extends StatelessWidget {
                   label: Text(label),
                   onPressed: () => _fill(value),
                   backgroundColor: AppColors.bgSecondary,
-                  side: const BorderSide(color: AppColors.border),
+                  side: BorderSide(color: AppColors.border),
                   labelStyle: AppTextTheme.caption.copyWith(
                     color: AppColors.mainAppColor,
                     fontWeight: FontWeight.w600,

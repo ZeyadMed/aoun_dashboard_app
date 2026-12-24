@@ -51,14 +51,14 @@ class SupplierCardMenu extends StatelessWidget {
     _MenuAction value,
     IconData icon,
     String label, {
-    Color color = AppColors.textPrimary,
+    Color? color,
   }) => PopupMenuItem<_MenuAction>(
     value: value,
     child: Row(
       children: [
-        Icon(icon, size: 20.sp, color: color),
+        Icon(icon, size: 20.sp, color: color ?? AppColors.textPrimary),
         SizedBox(width: 10.w),
-        Text(label, style: AppTextTheme.body2.copyWith(color: color)),
+        Text(label, style: AppTextTheme.body2.copyWith(color: color ?? AppColors.textPrimary)),
       ],
     ),
   );

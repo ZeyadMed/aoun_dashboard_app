@@ -104,7 +104,7 @@ class _ClientTile extends StatelessWidget {
                 width: 38.r,
                 height: 38.r,
                 alignment: Alignment.center,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   color: AppColors.mainLight,
                   shape: BoxShape.circle,
                 ),

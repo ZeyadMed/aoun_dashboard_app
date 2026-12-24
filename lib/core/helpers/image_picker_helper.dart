@@ -40,7 +40,7 @@ class ImagePickerHelper {
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               ),
               ListTile(
-                leading: const Icon(Icons.camera_alt, color: AppColors.mainAppColor),
+                leading: Icon(Icons.camera_alt, color: AppColors.mainAppColor),
                 title: LocalizedLabel(
                   text: "choose_image",
                   style: TextStyle(
@@ -51,7 +51,7 @@ class ImagePickerHelper {
                     source: ImageSource.camera),
               ),
               ListTile(
-                leading: const Icon(Icons.photo_library, color: AppColors.mainAppColor),
+                leading: Icon(Icons.photo_library, color: AppColors.mainAppColor),
                 title: LocalizedLabel(
                   text: "choose_from_gallery",
                   style: TextStyle(

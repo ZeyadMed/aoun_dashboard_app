@@ -182,7 +182,7 @@ class _Summary extends StatelessWidget {
           width: 34.r,
           height: 34.r,
           alignment: Alignment.center,
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: AppColors.bgTertiary,
             shape: BoxShape.circle,
           ),

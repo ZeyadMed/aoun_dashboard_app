@@ -7,18 +7,19 @@ class AppSubmitButton extends StatelessWidget {
     required this.label,
     required this.onPressed,
     this.loading = false,
-    this.color = AppColors.mainAppColor,
+    this.color,
     this.icon,
   });
 
   final String label;
   final VoidCallback onPressed;
   final bool loading;
-  final Color color;
+  final Color? color;
   final IconData? icon;
 
   @override
   Widget build(BuildContext context) {
+    final color = this.color ?? AppColors.mainAppColor;
     return ElevatedButton(
       onPressed: loading ? null : onPressed,
       style: ElevatedButton.styleFrom(

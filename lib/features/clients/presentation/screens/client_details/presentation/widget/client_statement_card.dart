@@ -138,15 +138,16 @@ class _Value extends StatelessWidget {
   const _Value({
     required this.label,
     required this.value,
-    this.color = AppColors.textPrimary,
+    this.color,
   });
 
   final String label;
   final num value;
-  final Color color;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
+    final color = this.color ?? AppColors.textPrimary;
     return Expanded(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

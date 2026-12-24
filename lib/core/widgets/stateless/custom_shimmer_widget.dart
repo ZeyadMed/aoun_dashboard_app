@@ -29,9 +29,9 @@ class CustomShimmerWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     final Color effectiveBaseColor =
-        baseColor ?? (isDarkMode ? Colors.grey[800]! : Colors.grey[300]!);
+        baseColor ?? (isDarkMode ? AppColors.bgTertiary : Colors.grey[300]!);
     final Color effectiveHighlightColor =
-        highlightColor ?? (isDarkMode ? Colors.grey[700]! : Colors.white);
+        highlightColor ?? (isDarkMode ? AppColors.borderDark : Colors.white);
 
     return Shimmer.fromColors(
       baseColor: effectiveBaseColor,

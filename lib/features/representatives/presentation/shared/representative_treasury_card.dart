@@ -99,7 +99,7 @@ class RepresentativeTreasuryCard extends StatelessWidget {
                   onPressed: onPay,
                   style: OutlinedButton.styleFrom(
                     foregroundColor: AppColors.mainAppColor,
-                    side: const BorderSide(color: AppColors.mainAppColor),
+                    side: BorderSide(color: AppColors.mainAppColor),
                     minimumSize: Size(double.infinity, 42.h),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10.r),

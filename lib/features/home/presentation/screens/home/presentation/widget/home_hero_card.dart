@@ -72,7 +72,7 @@ class _GrowthChip extends StatelessWidget {
         ? (Icons.arrow_upward, AppColors.success)
         : percent < 0
             ? (Icons.arrow_downward, AppColors.error)
-            : (Icons.remove, AppColors.textSecondary);
+            : (Icons.remove, AppColors.greyColor); // جوه pill أبيض في الوضعين
 
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
