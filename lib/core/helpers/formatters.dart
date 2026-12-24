@@ -109,8 +109,32 @@ abstract final class AppFormat {
   /// `2026-12-22T10:30:00` — لما الترتيب بالوقت بيفرق (الدفعات مثلاً).
   static String apiTimestamp(DateTime value) => _apiDateTime.format(value);
 
-  /// بيقرّب لرقمين عشريين (للمبالغ المحسوبة قبل إرسالها).
+  /// بيقرّب لرقمين عشريين (للمبالغ المحسوبة قبل إرسالها) — النص بيتقرّب
+  /// بعيد عن الصفر (`0.005` → `0.01`).
   static double round2(num value) => (value * 100).roundToDouble() / 100;
+
+  /// زي [round2] بس لـ 3 أرقام (الكميات).
+  static double round3(num value) => (value * 1000).roundToDouble() / 1000;
+
+  /// مبلغ مقرّب لأقرب جنيه بالعملة: `1234.6` → `1,235 ج.م`، و`null` → `—`.
+  static String roundedMoney(num? value) {
+    if (value == null) return '—';
+    return '${_int.format(value.round())} ${'common.currency'.tr()}';
+  }
+
+  static final NumberFormat _quantity = NumberFormat('#,##0.###', 'en');
+
+  /// كمية لحد 3 أرقام عشرية: `1.5` → `1.5`، `2.125` → `2.125`.
+  static String quantity(num? value) =>
+      value == null ? '-' : _quantity.format(value);
+
+  /// تاريخ من غير وقت → الساعة 12 الضهر **محلي** → UTC ISO:
+  /// `2026-12-24` → `2026-12-24T10:00:00.000Z` (في مصر). الضهر بيمنع إن
+  /// اليوم يتزحلق لما السيرفر يحوّل الـ timezone.
+  static String apiNoonUtc(DateTime value) =>
+      DateTime(value.year, value.month, value.day, 12)
+          .toUtc()
+          .toIso8601String();
 
   /// رقم كقيمة أولية في حقل نص قابل للتعديل — من غير فواصل آلاف عشان
   /// [parseNumber] يقراه تاني: `1500.0` → `1500`، `12.5` → `12.5`،
@@ -168,7 +192,8 @@ class EnglishDigitsInputFormatter extends TextInputFormatter {
     TextEditingValue oldValue,
     TextEditingValue newValue,
   ) {
-    final converted = newValue.text.toEnglishDigits;
+    // "٫" (الفاصلة العشرية العربية) → "." — نفس الطول، فالمؤشر مبيتحركش.
+    final converted = newValue.text.toEnglishDigits.replaceAll('٫', '.');
     if (converted == newValue.text) return newValue;
 
     // التحويل حرف بحرف، فطول النص وموضع المؤشر مبيتغيروش.

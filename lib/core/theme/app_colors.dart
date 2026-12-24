@@ -68,6 +68,14 @@ class AppColors {
     colors: [Color(0xff0A4632), Color(0xff17704F)],
   );
 
+  /// زرار فاتورة المورد في العقد المباشر (زي الداشبورد) — 135°.
+  static const LinearGradient invoiceGradient = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xffFF9F43), Color(0xffEE5A24)],
+  );
+  static const Color invoiceShadow = Color(0x59EE5A24); // rgba(238,90,36,.35)
+
   // ─── Legacy aliases (text_styles compatibility) ───
   static const Color semiBlackColor = Color(0xff2D2D2D);
   static Color get darkTextColor => textPrimary;

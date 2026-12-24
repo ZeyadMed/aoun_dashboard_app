@@ -5,13 +5,12 @@ import '../../../../../../core/http/http.dart';
 import 'contract_form_model_request.dart';
 
 abstract interface class ContractFormDataSource {
-  /// `POST /contracts` أو `POST /contracts/direct` حسب
-  /// [ContractFormRequest.isDirect].
+  /// `POST /contracts` (العقد المباشر في `DirectContractDataSource`).
   Future<Either<Failure, ContractSaveResult>> create(
     ContractFormRequest request,
   );
 
-  /// `PUT /contracts/{id}` أو `PUT /contracts/direct/{id}`.
+  /// `PUT /contracts/{id}`.
   ///
   /// السيرفر بيرجّع المخزون والمقدم القديم تلقائياً قبل ما يطبّق التعديل.
   Future<Either<Failure, ContractSaveResult>> update(
@@ -30,8 +29,7 @@ class ContractFormDataSourceImpl implements ContractFormDataSource {
     ContractFormRequest request,
   ) async {
     final result = await genericDataSource.postData<ContractSaveResult>(
-      endpoint:
-          request.isDirect ? Endpoints.directContracts : Endpoints.contracts,
+      endpoint: Endpoints.contracts,
       data: request.toJson(),
       fromJson: _parse,
     );
@@ -45,9 +43,7 @@ class ContractFormDataSourceImpl implements ContractFormDataSource {
     ContractFormRequest request,
   ) async {
     final result = await genericDataSource.updateData<ContractSaveResult>(
-      endpoint: request.isDirect
-          ? Endpoints.directContract(id)
-          : Endpoints.contract(id),
+      endpoint: Endpoints.contract(id),
       data: request.toJson(),
       fromJson: _parse,
     );

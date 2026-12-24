@@ -176,6 +176,9 @@ class ContractInfo extends Equatable {
   final num? representativeCommissionPercent;
   final int? supplierId;
 
+  /// `null` لو السيرفر مرجّعهوش (النسخ القديمة).
+  final bool? isCustomInstallmentAmount;
+
   const ContractInfo({
     required this.id,
     this.isDirectContract = false,
@@ -195,6 +198,7 @@ class ContractInfo extends Equatable {
     this.representativeCommission,
     this.representativeCommissionPercent,
     this.supplierId,
+    this.isCustomInstallmentAmount,
   });
 
   // `profitShareRate` داخلي ومش بيتعرض — مش بنقراه أصلاً.
@@ -220,6 +224,8 @@ class ContractInfo extends Equatable {
         representativeCommissionPercent:
             AppJson.toNum(json['representativeCommissionPercent']),
         supplierId: AppJson.toInt(json['supplierId']),
+        isCustomInstallmentAmount:
+            AppJson.toBool(json['isCustomInstallmentAmount']),
       );
 
   ContractInfo copyWith({ContractStatus? status}) => ContractInfo(
@@ -241,6 +247,7 @@ class ContractInfo extends Equatable {
         representativeCommission: representativeCommission,
         representativeCommissionPercent: representativeCommissionPercent,
         supplierId: supplierId,
+        isCustomInstallmentAmount: isCustomInstallmentAmount,
       );
 
   @override
@@ -263,6 +270,7 @@ class ContractInfo extends Equatable {
         representativeCommission,
         representativeCommissionPercent,
         supplierId,
+        isCustomInstallmentAmount,
       ];
 }
 

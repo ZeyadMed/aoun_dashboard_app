@@ -12,6 +12,9 @@ abstract final class AppSnack {
   static void error(BuildContext context, String message) =>
       _show(context, message, AppColors.error);
 
+  static void warning(BuildContext context, String message) =>
+      _show(context, message, AppColors.warning);
+
   static void info(BuildContext context, String message) =>
       _show(context, message, AppColors.info);
 

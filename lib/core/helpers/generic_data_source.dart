@@ -40,6 +40,13 @@ class GenericDataSource {
           }
         }
 
+        // ✅ Case 3: `{ items: [] }` في الـ root أو جوه data
+        final items = right['items'] ??
+            (responseData is Map ? responseData['items'] : null);
+        if (items is List) {
+          return Right(items.map((e) => fromJson(e)).toList());
+        }
+
         return const Right([]);
       } catch (e, stackTrace) {
         loggerError(stackTrace);

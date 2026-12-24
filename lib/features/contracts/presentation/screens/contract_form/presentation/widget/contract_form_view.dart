@@ -21,14 +21,7 @@ import 'contract_form_stepper.dart';
 /// الفورم نفسه: بيملك الـ controller، وبيحمّل القوايم، وبيسأل قبل ما
 /// يخرج والبيانات متعدّلة.
 class ContractFormView extends StatefulWidget {
-  const ContractFormView({
-    super.key,
-    required this.isDirect,
-    this.initial,
-    this.client,
-  });
-
-  final bool isDirect;
+  const ContractFormView({super.key, this.initial, this.client});
 
   /// العقد في التعديل.
   final ContractDetails? initial;
@@ -49,25 +42,19 @@ class _ContractFormViewState extends State<ContractFormView> {
     final permissions = getIt<PermissionsService>();
 
     _controller = ContractFormController(
-      isDirect: widget.isDirect,
       canAssign: permissions.canAssignRepresentative,
-      canViewCost: permissions.canViewPurchasePrice,
       initial: widget.initial,
       client: widget.client,
     );
 
     context.read<ContractLookupsBloc>().add(
-          LoadContractLookupsEvent({
-            if (widget.isDirect)
-              LookupType.suppliers
-            else ...[
-              LookupType.products,
-              LookupType.warehouses,
-            ],
-            LookupType.treasuries,
-            if (_controller.canAssign) LookupType.representatives,
-          }),
-        );
+      LoadContractLookupsEvent({
+        LookupType.products,
+        LookupType.warehouses,
+        LookupType.treasuries,
+        if (_controller.canAssign) LookupType.representatives,
+      }),
+    );
   }
 
   @override
@@ -78,11 +65,11 @@ class _ContractFormViewState extends State<ContractFormView> {
 
   void _submit() {
     context.read<ContractFormBloc>().add(
-          SubmitContractFormEvent(
-            _controller.toRequest(),
-            contractId: widget.initial?.id,
-          ),
-        );
+      SubmitContractFormEvent(
+        _controller.toRequest(),
+        contractId: widget.initial?.id,
+      ),
+    );
   }
 
   Future<void> _confirmDiscard() async {
@@ -111,10 +98,7 @@ class _ContractFormViewState extends State<ContractFormView> {
         child: child!,
       ),
       child: ContractFormListener(
-        child: ContractFormStepper(
-          controller: _controller,
-          onSubmit: _submit,
-        ),
+        child: ContractFormStepper(controller: _controller, onSubmit: _submit),
       ),
     );
   }

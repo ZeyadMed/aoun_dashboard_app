@@ -12,6 +12,10 @@ import 'package:aoun_dashboard_app/features/contracts/presentation/screens/contr
 import 'package:aoun_dashboard_app/features/contracts/presentation/screens/contract_form/presentation/logic/client_picker_bloc.dart';
 import 'package:aoun_dashboard_app/features/contracts/presentation/screens/contract_form/presentation/logic/contract_form_bloc.dart';
 import 'package:aoun_dashboard_app/features/contracts/presentation/screens/contracts_list/data/contracts_list_data_source.dart';
+import 'package:aoun_dashboard_app/features/contracts/presentation/screens/direct_contract/data/direct_contract_data_source.dart';
+import 'package:aoun_dashboard_app/features/contracts/presentation/screens/direct_contract/presentation/logic/direct_contract_bloc.dart';
+import 'package:aoun_dashboard_app/features/contracts/presentation/screens/direct_contract/presentation/logic/direct_contract_lookups_bloc.dart';
+import 'package:aoun_dashboard_app/features/contracts/presentation/screens/direct_contract/presentation/logic/representative_rate_bloc.dart';
 import 'package:aoun_dashboard_app/features/contracts/presentation/screens/contracts_list/presentation/logic/contracts_list_bloc.dart';
 import 'package:aoun_dashboard_app/features/contracts/presentation/shared/logic/contract_lookups_bloc.dart';
 import 'package:aoun_dashboard_app/core/session/session_manager.dart';
@@ -38,8 +42,8 @@ class ContractsServiceLocator {
     // الخزن والمناديب بتختلف من مستخدم للتاني (والدخول بحساب مندوب بيغيّر
     // المستخدم من غير logout)، فالكاش بيتمسح مع أي تغيير.
     getIt<SessionManager>().userChanges.listen(
-          (_) => getIt<ContractLookupsDataSource>().clearCache(),
-        );
+      (_) => getIt<ContractLookupsDataSource>().clearCache(),
+    );
     getIt.registerLazySingleton<ContractsListDataSource>(
       () => ContractsListDataSourceImpl(getIt()),
     );
@@ -54,6 +58,9 @@ class ContractsServiceLocator {
     );
     getIt.registerLazySingleton<InstallmentsDataSource>(
       () => InstallmentsDataSourceImpl(getIt()),
+    );
+    getIt.registerLazySingleton<DirectContractDataSource>(
+      () => DirectContractDataSourceImpl(getIt()),
     );
 
     // ─── Blocs ────────────────────────────────────────────────
@@ -76,6 +83,24 @@ class ContractsServiceLocator {
       () => ContractFormBloc(getIt(), getIt()),
     );
     getIt.registerFactory<ClientPickerBloc>(() => ClientPickerBloc(getIt()));
+    // العقد المباشر — `SupplierChangeNotifier` و`TreasuryChangeNotifier`
+    // بيتسجّلوا في موديولاتهم، والـ bloc بيتعمل وقت الاستخدام بس.
+    getIt.registerFactory<DirectContractBloc>(
+      () => DirectContractBloc(
+        getIt(),
+        getIt(),
+        getIt(),
+        getIt(),
+        getIt(),
+        getIt(),
+      ),
+    );
+    getIt.registerFactory<DirectContractLookupsBloc>(
+      () => DirectContractLookupsBloc(getIt(), getIt()),
+    );
+    getIt.registerFactory<RepresentativeRateBloc>(
+      () => RepresentativeRateBloc(getIt()),
+    );
     getIt.registerFactory<ClientOrdersBloc>(() => ClientOrdersBloc(getIt()));
     getIt.registerFactory<ClientOrderActionsBloc>(
       () => ClientOrderActionsBloc(getIt(), getIt()),

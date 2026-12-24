@@ -69,11 +69,19 @@ class AppFormField extends StatelessWidget {
 /// عنوان حقل الفورم (مع * للمطلوب) — نفس اللي فوق [AppFormField]،
 /// للحقول اللي مش نص (اختيار من ليستة، تاريخ...).
 class AppFieldLabel extends StatelessWidget {
-  const AppFieldLabel({super.key, required this.label, this.required = false});
+  const AppFieldLabel({
+    super.key,
+    required this.label,
+    this.required = false,
+    this.note,
+  });
 
   /// نص مترجم جاهز.
   final String label;
   final bool required;
+
+  /// ملاحظة صغيرة رمادي بعد العنوان — "(اختياري)" مثلاً (مترجمة جاهزة).
+  final String? note;
 
   @override
   Widget build(BuildContext context) {
@@ -85,6 +93,15 @@ class AppFieldLabel extends StatelessWidget {
             const TextSpan(
               text: ' *',
               style: TextStyle(color: AppColors.error),
+            ),
+          if (note != null)
+            TextSpan(
+              text: ' $note',
+              style: TextStyle(
+                color: AppColors.textHint,
+                fontSize: 11.sp,
+                fontWeight: FontWeight.w400,
+              ),
             ),
         ],
       ),

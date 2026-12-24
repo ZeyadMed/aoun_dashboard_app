@@ -67,17 +67,13 @@ class ContractReviewCard extends StatelessWidget {
         client == null
             ? '-'
             : (client.name.isEmpty
-                ? 'contracts.client_no'.tr(namedArgs: {'id': '${client.id}'})
-                : client.name),
+                  ? 'contracts.client_no'.tr(namedArgs: {'id': '${client.id}'})
+                  : client.name),
       ),
       AppInfoRowData(
         Icons.receipt_long_outlined,
         'contracts.contract_type'.tr(),
-        [
-          c.paymentType.label,
-          (c.isDirect ? 'contracts.type_direct' : 'contracts.type_warehouse')
-              .tr(),
-        ].join(' · '),
+        [c.paymentType.label, 'contracts.type_warehouse'.tr()].join(' · '),
       ),
       AppInfoRowData(
         Icons.event_outlined,
@@ -144,26 +140,6 @@ class ContractReviewCard extends StatelessWidget {
           lookups.nameOf(LookupType.representatives, c.representativeId) ??
               _representativeFallback(),
         ),
-      if (c.isDirect) ...[
-        AppInfoRowData(
-          Icons.storefront_outlined,
-          'contracts.supplier'.tr(),
-          lookups.nameOf(LookupType.suppliers, c.supplierId) ??
-              c.initial?.supplier?.fullName ??
-              'contracts.none'.tr(),
-        ),
-        if (c.withInvoice)
-          AppInfoRowData(
-            Icons.receipt_outlined,
-            'contracts.supplier_invoice'.tr(),
-            'contracts.invoice_summary'.tr(
-              namedArgs: {
-                'total': AppFormat.money(c.totalCost),
-                'paid': AppFormat.money(c.invoicePaidValue),
-              },
-            ),
-          ),
-      ],
       AppInfoRowData(
         Icons.functions,
         'contracts.total'.tr(),
@@ -186,7 +162,6 @@ class ContractReviewCard extends StatelessWidget {
   }
 
   String _itemName(ContractItemDraft item, ContractLookups lookups) {
-    if (controller.isDirect) return item.productName.text.trim();
     return lookups.nameOf(LookupType.products, item.productId) ??
         controller.initial?.items
             .where((line) => line.productId == item.productId)

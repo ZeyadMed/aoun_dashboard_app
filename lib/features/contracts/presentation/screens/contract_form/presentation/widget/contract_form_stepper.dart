@@ -11,7 +11,6 @@ import 'contract_form_steps_header.dart';
 import 'contract_items_step.dart';
 import 'contract_payment_step.dart';
 import 'contract_review_step.dart';
-import 'contract_supplier_step.dart';
 
 /// الخطوات نفسها: الدواير فوق، والخطوة الحالية، والتنقّل تحت.
 ///
@@ -37,8 +36,7 @@ class ContractFormStepper extends StatefulWidget {
 
 class _ContractFormStepperState extends State<ContractFormStepper>
     with WidgetsBindingObserver {
-  late final List<ContractFormStep> _steps =
-      ContractFormStep.stepsFor(isDirect: widget.controller.isDirect);
+  final List<ContractFormStep> _steps = ContractFormStep.values;
   late final Map<ContractFormStep, GlobalKey<FormState>> _formKeys = {
     for (final step in _steps) step: GlobalKey<FormState>(),
   };
@@ -112,11 +110,7 @@ class _ContractFormStepperState extends State<ContractFormStepper>
       children: [
         // الكيبورد بياخد نص الشاشة الصغيرة — الدواير بتستخبى وقتها.
         if (!_keyboardOpen)
-          ContractFormStepsHeader(
-            steps: _steps,
-            current: _index,
-            onTap: _goTo,
-          ),
+          ContractFormStepsHeader(steps: _steps, current: _index, onTap: _goTo),
         Expanded(
           child: ListenableBuilder(
             listenable: widget.controller,
@@ -153,7 +147,6 @@ class _ContractFormStepperState extends State<ContractFormStepper>
       ContractFormStep.client => ContractClientStep(controller: controller),
       ContractFormStep.items => ContractItemsStep(controller: controller),
       ContractFormStep.payment => ContractPaymentStep(controller: controller),
-      ContractFormStep.supplier => ContractSupplierStep(controller: controller),
       ContractFormStep.review => ContractReviewStep(controller: controller),
     };
   }

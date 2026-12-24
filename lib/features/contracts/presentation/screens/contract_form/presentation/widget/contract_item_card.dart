@@ -4,18 +4,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../../../core/helpers/helpers.dart';
 import '../../../../../../../core/theme/app_colors.dart';
-import '../../../../../../../core/theme/app_text_theme.dart';
 import '../../../../../../../core/widgets/widgets.dart';
 import '../../../../../models/lookup_models.dart';
 import '../../../../shared/contract_form_validators.dart';
-import '../../../../shared/fields_row.dart';
 import '../../../../shared/picker_fields.dart';
 import 'contract_form_controller.dart';
 
-/// صنف واحد في خطوة الأصناف.
-///
-/// العادي: منتج ومخزن وكمية (السيرفر بيخصم من المخزن). المباشر: اسم
-/// وسعر شراء وكمية.
+/// صنف واحد في خطوة الأصناف: منتج ومخزن وكمية (السيرفر بيخصم من المخزن).
 class ContractItemCard extends StatelessWidget {
   const ContractItemCard({
     super.key,
@@ -49,7 +44,7 @@ class ContractItemCard extends StatelessWidget {
               ),
             )
           : null,
-      children: controller.isDirect ? _directFields() : _warehouseFields(),
+      children: _warehouseFields(),
     );
   }
 
@@ -71,8 +66,7 @@ class ContractItemCard extends StatelessWidget {
         selectedId: item.productId,
         fallbackName: original?.productName,
         required: true,
-        onSelected: (product) =>
-            controller.setItemProduct(item, product?.id),
+        onSelected: (product) => controller.setItemProduct(item, product?.id),
       ),
       LookupPickerField(
         label: 'contracts.warehouse',
@@ -85,42 +79,6 @@ class ContractItemCard extends StatelessWidget {
             controller.setItemWarehouse(item, warehouse?.id),
       ),
       _QuantityField(item: item),
-    ];
-  }
-
-  List<Widget> _directFields() {
-    final cost = item.cost;
-
-    return [
-      AppFormField(
-        label: 'contracts.product_name',
-        controller: item.productName,
-        required: true,
-        validator: ContractFormValidators.required,
-        prefixIcon: Icons.shopping_bag_outlined,
-      ),
-      FieldsRow(
-        children: [
-          AppFormField(
-            label: 'contracts.purchase_price',
-            controller: item.purchasePrice,
-            required: true,
-            validator: ContractFormValidators.nonNegative,
-            keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            inputFormatters: AppInputFormatters.decimal(),
-          ),
-          _QuantityField(item: item),
-        ],
-      ),
-      if (cost > 0)
-        Text(
-          'contracts.item_cost'.tr(namedArgs: {'amount': AppFormat.money(cost)}),
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: AppTextTheme.caption.copyWith(
-            color: AppColors.textSecondary,
-          ),
-        ),
     ];
   }
 }

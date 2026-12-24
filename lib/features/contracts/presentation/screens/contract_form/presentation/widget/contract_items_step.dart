@@ -4,7 +4,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../../../core/theme/app_colors.dart';
 import '../../../../../../../core/theme/app_text_theme.dart';
-import 'contract_cost_summary.dart';
 import 'contract_form_controller.dart';
 import 'contract_item_card.dart';
 
@@ -47,7 +46,6 @@ class ContractItemsStep extends StatelessWidget {
             ),
           ),
         ),
-        if (controller.isDirect) ContractCostSummary(controller: controller),
       ],
     );
   }

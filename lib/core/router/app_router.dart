@@ -13,6 +13,10 @@ import 'package:aoun_dashboard_app/features/contracts/presentation/screens/contr
 import 'package:aoun_dashboard_app/features/contracts/presentation/screens/contract_details/presentation/screen/contract_details_screen.dart';
 import 'package:aoun_dashboard_app/features/contracts/presentation/screens/contract_form/presentation/screen/contract_form_screen.dart';
 import 'package:aoun_dashboard_app/features/contracts/presentation/screens/contracts_list/presentation/screen/contracts_list_screen.dart';
+import 'package:aoun_dashboard_app/features/contracts/presentation/screens/direct_contract/presentation/screen/direct_contract_screen.dart';
+import 'package:aoun_dashboard_app/features/contracts/presentation/screens/direct_supplier_invoice/data/direct_invoice_args.dart';
+import 'package:aoun_dashboard_app/features/contracts/presentation/screens/direct_supplier_invoice/presentation/screen/direct_supplier_invoice_screen.dart';
+import 'package:aoun_dashboard_app/features/contracts/presentation/shared/contract_edit_gate.dart';
 import 'package:aoun_dashboard_app/features/home/presentation/screens/balance_check/presentation/screen/balance_check_screen.dart';
 import 'package:aoun_dashboard_app/features/home/presentation/screens/due_installments/presentation/screen/due_installments_screen.dart';
 import 'package:aoun_dashboard_app/features/home/presentation/screens/home/presentation/screen/home_screen.dart';
@@ -122,6 +126,10 @@ abstract class AppRouter {
   static const String contractCreate = '/contracts/new';
   static const String contractDetails = '/contracts/:id';
   static const String contractEdit = '/contracts/:id/edit';
+
+  /// فاتورة المورد بتاعة العقد المباشر — ابعت `DirectInvoiceArgs` في
+  /// `extra`، وبترجع `SupplierInvoiceDraft` بـ `pop` (مبتحفظش حاجة).
+  static const String directContractInvoice = '/contracts/direct/invoice';
   static const String contractCollect = '/contracts/:id/collect';
   static const String contractPaymentEdit =
       '/contracts/:id/payments/:voucherId/edit';
@@ -246,7 +254,8 @@ abstract class AppRouter {
 
   /// ابعت `PurchaseInvoiceDetails` في `extra` — الفورم بيتملي منها، ومن
   /// غيرها بيحمّلها الأول.
-  static String purchaseInvoiceEditPath(int id) => '/purchase-invoices/$id/edit';
+  static String purchaseInvoiceEditPath(int id) =>
+      '/purchase-invoices/$id/edit';
 
   // ─── Sub-accounts (الحسابات الفرعية) ─────────────────────────
   static const String subAccounts = '/sub-accounts';
@@ -415,13 +424,22 @@ abstract class AppRouter {
           final extra = state.extra;
           final query = state.uri.queryParameters;
           final clientId = int.tryParse(query['clientId'] ?? '');
-          return ContractFormScreen(
-            isDirect: query['direct'] == '1',
-            client: extra is ContractClientRef
-                ? extra
-                : (clientId == null ? null : ContractClientRef(id: clientId)),
-          );
+          final client = extra is ContractClientRef
+              ? extra
+              : (clientId == null ? null : ContractClientRef(id: clientId));
+          if (query['direct'] == '1') {
+            return DirectContractScreen(clientId: client?.id);
+          }
+          return ContractFormScreen(client: client);
         },
+      ),
+      GoRoute(
+        path: directContractInvoice,
+        redirect: (context, state) =>
+            state.extra is DirectInvoiceArgs ? null : contracts,
+        builder: (context, state) => DirectSupplierInvoiceScreen(
+          args: state.extra! as DirectInvoiceArgs,
+        ),
       ),
       GoRoute(
         path: contractDetails,
@@ -434,7 +452,7 @@ abstract class AppRouter {
         path: contractEdit,
         redirect: (context, state) =>
             _idParam(state) == null ? contracts : null,
-        builder: (context, state) => ContractFormScreen(
+        builder: (context, state) => ContractEditGate(
           contractId: _idParam(state)!,
           initial: state.extra is ContractDetails
               ? state.extra as ContractDetails
@@ -621,9 +639,7 @@ abstract class AppRouter {
             _idParam(state) == null ? subAccounts : null,
         builder: (context, state) => SubAccountStatementScreen(
           subAccountId: _idParam(state)!,
-          initial: state.extra is SubAccount
-              ? state.extra as SubAccount
-              : null,
+          initial: state.extra is SubAccount ? state.extra as SubAccount : null,
         ),
       ),
 
@@ -732,8 +748,7 @@ abstract class AppRouter {
       ),
       GoRoute(
         path: productDetails,
-        redirect: (context, state) =>
-            _idParam(state) == null ? products : null,
+        redirect: (context, state) => _idParam(state) == null ? products : null,
         builder: (context, state) => ProductDetailsScreen(
           productId: _idParam(state)!,
           initial: state.extra is Product ? state.extra as Product : null,
@@ -741,8 +756,7 @@ abstract class AppRouter {
       ),
       GoRoute(
         path: productEdit,
-        redirect: (context, state) =>
-            _idParam(state) == null ? products : null,
+        redirect: (context, state) => _idParam(state) == null ? products : null,
         builder: (context, state) => ProductFormScreen(
           productId: _idParam(state)!,
           initial: state.extra is Product ? state.extra as Product : null,

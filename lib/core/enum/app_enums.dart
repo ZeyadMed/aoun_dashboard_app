@@ -74,8 +74,16 @@ enum PaymentType {
 
   bool get isCash => this == PaymentType.cash;
 
-  static PaymentType fromApi(dynamic value) =>
-      _fromApi(values, value, (e) => e.apiValue, PaymentType.unknown);
+  /// القيمة الرقمية في endpoints العقد المباشر: `1` = آجل، `2` = كاش.
+  int get apiCode => isCash ? 2 : 1;
+
+  /// بتقبل الاسم (`Cash` / `Deferred` / `Installment`) أو الرقم (`1` / `2`).
+  static PaymentType fromApi(dynamic value) {
+    final raw = value?.toString().trim().toLowerCase();
+    if (raw == '1' || raw == 'installment') return PaymentType.deferred;
+    if (raw == '2') return PaymentType.cash;
+    return _fromApi(values, value, (e) => e.apiValue, PaymentType.unknown);
+  }
 }
 
 /// حالة العقد.

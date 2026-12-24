@@ -11,7 +11,6 @@ import '../../../../../models/lookup_models.dart';
 import '../../../../shared/contract_form_validators.dart';
 import '../../../../shared/fields_row.dart';
 import '../../../../shared/picker_fields.dart';
-import 'contract_cost_summary.dart';
 import 'contract_form_controller.dart';
 import 'contract_payment_summary.dart';
 import 'contract_schedule_preview.dart';
@@ -39,7 +38,6 @@ class ContractPaymentStep extends StatelessWidget {
         else
           _DeferredSection(controller: controller),
         ContractPaymentSummary(controller: controller),
-        if (controller.isDirect) ContractCostSummary(controller: controller),
         if (!isCash)
           ContractSchedulePreview(
             schedule: calc.schedule,

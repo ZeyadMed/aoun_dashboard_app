@@ -16,83 +16,21 @@ class WarehouseItemRequest extends Equatable {
   });
 
   Map<String, dynamic> toJson() => {
-        'productId': productId,
-        'warehouseId': warehouseId,
-        'quantity': quantity,
-      };
+    'productId': productId,
+    'warehouseId': warehouseId,
+    'quantity': quantity,
+  };
 
   @override
   List<Object?> get props => [productId, warehouseId, quantity];
 }
 
-/// صنف في عقد مباشر: اسم وسعر شراء يدوي.
-class DirectItemRequest extends Equatable {
-  final String productName;
-  final num purchasePrice;
-  final num quantity;
-
-  const DirectItemRequest({
-    required this.productName,
-    required this.purchasePrice,
-    required this.quantity,
-  });
-
-  Map<String, dynamic> toJson() => {
-        'productName': productName,
-        'purchasePrice': purchasePrice,
-        'quantity': quantity,
-      };
-
-  @override
-  List<Object?> get props => [productName, purchasePrice, quantity];
-}
-
-/// فاتورة مورد بتتعمل مع العقد المباشر في نفس الطلب.
-///
-/// `items` مش بتتبعت، فالسيرفر بيبنيها من أصناف العقد بسعر الشراء،
-/// و`invoiceDate` مش بيتبعت فبياخد تاريخ البيع.
-class SupplierInvoiceRequest extends Equatable {
-  /// لازم يساوي `supplierId` بتاع العقد.
-  final int supplierId;
-
-  /// من 0 لحد إجمالي الفاتورة.
-  final num paidAmount;
-
-  /// مطلوبة لو [paidAmount] أكبر من صفر.
-  final int? treasuryId;
-  final String? notes;
-
-  const SupplierInvoiceRequest({
-    required this.supplierId,
-    this.paidAmount = 0,
-    this.treasuryId,
-    this.notes,
-  });
-
-  Map<String, dynamic> toJson() => {
-        'supplierId': supplierId,
-        'paidAmount': paidAmount,
-        'treasuryId': ?treasuryId,
-        'notes': ?notes,
-      };
-
-  @override
-  List<Object?> get props => [supplierId, paidAmount, treasuryId, notes];
-}
-
-/// جسم إنشاء/تعديل العقد — العادي (من المخزن) والمباشر.
+/// جسم إنشاء/تعديل العقد من المخزن. العقد المباشر ليه request لوحده
+/// (`DirectContractRequest`).
 class ContractFormRequest extends Equatable {
-  /// بيحدد الـ endpoint ونوع الأصناف.
-  final bool isDirect;
-
   final int clientId;
   final PaymentType paymentType;
-
-  /// للعقد العادي.
   final List<WarehouseItemRequest> warehouseItems;
-
-  /// للعقد المباشر.
-  final List<DirectItemRequest> directItems;
 
   final DateTime dateOfSale;
   final num cashPrice;
@@ -121,18 +59,10 @@ class ContractFormRequest extends Equatable {
   final num? representativeCommissionPercent;
   final String? notes;
 
-  // ─── المباشر بس ──────────────────────────────────────────────
-  final int? supplierId;
-
-  /// في التعديل: `null` = سيب الفاتورة القديمة زي ما هي.
-  final SupplierInvoiceRequest? supplierInvoice;
-
   const ContractFormRequest({
-    required this.isDirect,
     required this.clientId,
     required this.paymentType,
     this.warehouseItems = const [],
-    this.directItems = const [],
     required this.dateOfSale,
     required this.cashPrice,
     required this.downPayment,
@@ -146,8 +76,6 @@ class ContractFormRequest extends Equatable {
     this.representativeId,
     this.representativeCommissionPercent,
     this.notes,
-    this.supplierId,
-    this.supplierInvoice,
   });
 
   Map<String, dynamic> toJson() {
@@ -156,9 +84,7 @@ class ContractFormRequest extends Equatable {
     return {
       'clientId': clientId,
       'paymentType': paymentType.apiValue,
-      'items': isDirect
-          ? [for (final item in directItems) item.toJson()]
-          : [for (final item in warehouseItems) item.toJson()],
+      'items': [for (final item in warehouseItems) item.toJson()],
       'dateOfSale': AppFormat.apiDateTime(dateOfSale),
       'cashPrice': cashPrice,
       'downPayment': downPayment,
@@ -167,43 +93,35 @@ class ContractFormRequest extends Equatable {
       'installmentsCount': isCash ? 0 : installmentsCount,
       'installmentAmount': isCash ? 0 : installmentAmount,
       'isCustomInstallmentAmount': !isCash && isCustomInstallmentAmount,
-      'paymentFrequency': (isCash ? PaymentFrequency.monthly : paymentFrequency)
-          .apiValue,
+      'paymentFrequency':
+          (isCash ? PaymentFrequency.monthly : paymentFrequency).apiValue,
       'firstInstallmentDate': AppFormat.apiDateTime(firstInstallmentDate),
       'treasuryId': ?treasuryId,
       'representativeId': ?representativeId,
       'representativeCommissionPercent': ?representativeCommissionPercent,
       'notes': ?notes,
-      if (isDirect) ...{
-        'supplierId': ?supplierId,
-        'supplierInvoice': ?supplierInvoice?.toJson(),
-      },
     };
   }
 
   @override
   List<Object?> get props => [
-        isDirect,
-        clientId,
-        paymentType,
-        warehouseItems,
-        directItems,
-        dateOfSale,
-        cashPrice,
-        downPayment,
-        profitRate,
-        installmentsCount,
-        installmentAmount,
-        isCustomInstallmentAmount,
-        paymentFrequency,
-        firstInstallmentDate,
-        treasuryId,
-        representativeId,
-        representativeCommissionPercent,
-        notes,
-        supplierId,
-        supplierInvoice,
-      ];
+    clientId,
+    paymentType,
+    warehouseItems,
+    dateOfSale,
+    cashPrice,
+    downPayment,
+    profitRate,
+    installmentsCount,
+    installmentAmount,
+    isCustomInstallmentAmount,
+    paymentFrequency,
+    firstInstallmentDate,
+    treasuryId,
+    representativeId,
+    representativeCommissionPercent,
+    notes,
+  ];
 }
 
 /// رد الحفظ — محتاجين منه رقم العقد عشان نفتح التفاصيل.
@@ -227,10 +145,10 @@ class ContractSaveResult extends Equatable {
       );
 
   ContractSaveResult copyWith({int? id, int? clientId}) => ContractSaveResult(
-        id: id ?? this.id,
-        clientId: clientId ?? this.clientId,
-        status: status,
-      );
+    id: id ?? this.id,
+    clientId: clientId ?? this.clientId,
+    status: status,
+  );
 
   @override
   List<Object?> get props => [id, clientId, status];

@@ -13,23 +13,19 @@ import '../widget/contract_form_loader.dart';
 import '../widget/contract_form_view.dart';
 import '../widget/contract_not_editable_view.dart';
 
-/// فورم العقد: إنشاء ([contractId] = `null`) أو تعديل، عادي (من المخزن)
-/// أو مباشر.
+/// فورم العقد من المخزن: إنشاء ([contractId] = `null`) أو تعديل.
 ///
-/// محتاج صلاحية `Clients.FullAccess`. في التعديل، نوع العقد بيتحدد من
-/// العقد نفسه مش من [isDirect]، لأن تعديل عقد مخزن على endpoint المباشر
-/// بيرجع 400.
+/// محتاج صلاحية `Clients.FullAccess`. العقد المباشر ليه شاشة لوحده
+/// (`DirectContractScreen`)، و`ContractEditGate` بيختار بينهم في التعديل.
 class ContractFormScreen extends StatelessWidget {
   const ContractFormScreen({
     super.key,
     this.contractId,
-    this.isDirect = false,
     this.initial,
     this.client,
   });
 
   final int? contractId;
-  final bool isDirect;
 
   /// العقد من شاشة التفاصيل. لو `null` في التعديل، [ContractFormLoader]
   /// بيجيبه الأول.
@@ -42,9 +38,7 @@ class ContractFormScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final title = _isEdit
-        ? 'contracts.edit_title'
-        : (isDirect ? 'contracts.new_direct_title' : 'contracts.new_title');
+    final title = _isEdit ? 'contracts.edit_title' : 'contracts.new_title';
 
     if (!getIt<PermissionsService>().canManageContracts) {
       return Scaffold(
@@ -55,7 +49,9 @@ class ContractFormScreen extends StatelessWidget {
 
     return MultiBlocProvider(
       providers: [
-        BlocProvider<ContractFormBloc>(create: (_) => getIt<ContractFormBloc>()),
+        BlocProvider<ContractFormBloc>(
+          create: (_) => getIt<ContractFormBloc>(),
+        ),
         BlocProvider<ContractLookupsBloc>(
           create: (_) => getIt<ContractLookupsBloc>(),
         ),
@@ -75,7 +71,6 @@ class ContractFormScreen extends StatelessWidget {
     }
 
     return ContractFormView(
-      isDirect: details?.contract.isDirectContract ?? isDirect,
       initial: details,
       client: details == null ? client : null,
     );
