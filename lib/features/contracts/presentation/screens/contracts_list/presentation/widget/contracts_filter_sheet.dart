@@ -111,8 +111,8 @@ class _FilterViewState extends State<_FilterView> {
 
   Future<void> _pickRange() async {
     final now = DateTime.now();
-    final range = await showDateRangePicker(
-      context: context,
+    final range = await AppDatePicker.pickRange(
+      context,
       firstDate: DateTime(now.year - 10),
       lastDate: DateTime(now.year + 1, 12, 31),
       initialDateRange: _range,

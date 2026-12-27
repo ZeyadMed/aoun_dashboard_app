@@ -89,8 +89,9 @@ class _DeferredSection extends StatelessWidget {
               controller: controller.downPayment,
               required: true,
               validator: _validateDown,
-              keyboardType:
-                  const TextInputType.numberWithOptions(decimal: true),
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
               inputFormatters: AppInputFormatters.decimal(),
             ),
             AppFormField(
@@ -98,8 +99,9 @@ class _DeferredSection extends StatelessWidget {
               controller: controller.profitRate,
               required: true,
               validator: ContractFormValidators.nonNegative,
-              keyboardType:
-                  const TextInputType.numberWithOptions(decimal: true),
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
               inputFormatters: AppInputFormatters.decimal(),
               prefixIcon: Icons.percent,
             ),
@@ -121,9 +123,9 @@ class _DeferredSection extends StatelessWidget {
           label: 'contracts.first_installment',
           value: controller.firstInstallmentDate,
           required: true,
-          firstDate: controller.saleDate,
-          validator: (date) =>
-              ContractFormValidators.notBefore(date, controller.saleDate),
+          // firstDate: controller.saleDate,
+          // validator: (date) =>
+          //     ContractFormValidators.notBefore(date, controller.saleDate),
           onChanged: controller.setFirstInstallmentDate,
         ),
         _CustomAmountSwitch(
@@ -294,26 +296,26 @@ class _CustomAmountSwitch extends StatelessWidget {
     return Material(
       type: MaterialType.transparency,
       child: SwitchListTile.adaptive(
-      value: value,
-      onChanged: onChanged,
-      contentPadding: EdgeInsets.zero,
-      dense: true,
-      activeTrackColor: AppColors.mainAppColor,
-      title: Text(
-        'contracts.custom_amount_switch'.tr(),
-        maxLines: 2,
-        overflow: TextOverflow.ellipsis,
-        style: AppTextTheme.caption.copyWith(
-          color: AppColors.textPrimary,
-          fontWeight: FontWeight.w600,
+        value: value,
+        onChanged: onChanged,
+        contentPadding: EdgeInsets.zero,
+        dense: true,
+        activeTrackColor: AppColors.mainAppColor,
+        title: Text(
+          'contracts.custom_amount_switch'.tr(),
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: AppTextTheme.caption.copyWith(
+            color: AppColors.textPrimary,
+            fontWeight: FontWeight.w600,
+          ),
         ),
-      ),
-      subtitle: Text(
-        'contracts.custom_amount_switch_sub'.tr(),
-        maxLines: 2,
-        overflow: TextOverflow.ellipsis,
-        style: AppTextTheme.caption.copyWith(fontSize: 11.sp),
-      ),
+        subtitle: Text(
+          'contracts.custom_amount_switch_sub'.tr(),
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: AppTextTheme.caption.copyWith(fontSize: 11.sp),
+        ),
       ),
     );
   }
@@ -340,8 +342,9 @@ class _RemainderNote extends StatelessWidget {
           SizedBox(width: 8.w),
           Expanded(
             child: Text(
-              'contracts.remainder_note'
-                  .tr(namedArgs: {'amount': AppFormat.money(amount)}),
+              'contracts.remainder_note'.tr(
+                namedArgs: {'amount': AppFormat.money(amount)},
+              ),
               style: AppTextTheme.caption.copyWith(color: AppColors.warning),
             ),
           ),

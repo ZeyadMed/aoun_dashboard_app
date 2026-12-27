@@ -47,7 +47,7 @@ Packages مهمة متضافة:
 | Barrel | الملفات اللي جواه |
 |---|---|
 | `core/http/http.dart` | `api_consumer.dart`, `base_api_consumer.dart`, `endpoints.dart`, `auth_interceptor.dart` |
-| `core/helpers/helpers.dart` | `pagination_handler`, `logger`, `image_picker_helper`, `sync_manager`, `connectivity_service`, `generic_data_source`, `location_service_monitor`, `timer_helper`, `formatters`, `launcher_helper`, `device_info_helper` |
+| `core/helpers/helpers.dart` | `pagination_handler`, `logger`, `image_picker_helper`, `sync_manager`, `connectivity_service`, `generic_data_source`, `location_service_monitor`, `timer_helper`, `formatters`, `launcher_helper`, `device_info_helper`, `date_picker_helper` (`AppDatePicker` لأي اختيار تاريخ أو فترة) |
 | `core/widgets/widgets.dart` | `gaps`, `custom_shimmer_widget`, `label`, `divider_with_text`, `custom_text_form_field`, `permission_guard` |
 | `core/extensions/extensions.dart` | `context_extension`, `color_extension`, `string_extensions` |
 | `core/local_storage/local_storage.dart` | كل ملفات الكاش والـ Hive + `session_storage` (secure storage للتوكنات) |

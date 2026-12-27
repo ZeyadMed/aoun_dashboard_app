@@ -5,7 +5,7 @@ import '../../../../core/helpers/helpers.dart';
 import '../../../suppliers/presentation/shared/supplier_filter_chip.dart';
 import '../../models/statement_models.dart';
 
-/// Chip الفترة في كشوف الحساب — بتفتح `showDateRangePicker`.
+/// Chip الفترة في كشوف الحساب — بتفتح `AppDatePicker.pickRange`.
 class PeriodFilterChip extends StatelessWidget {
   const PeriodFilterChip({
     super.key,
@@ -20,8 +20,8 @@ class PeriodFilterChip extends StatelessWidget {
     final now = DateTime.now();
     final from = period.from;
     final to = period.to;
-    final range = await showDateRangePicker(
-      context: context,
+    final range = await AppDatePicker.pickRange(
+      context,
       firstDate: DateTime(now.year - 10),
       lastDate: DateTime(now.year + 1, 12, 31),
       initialDateRange: from != null && to != null

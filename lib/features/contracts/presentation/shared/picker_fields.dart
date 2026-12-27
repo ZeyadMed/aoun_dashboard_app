@@ -243,8 +243,8 @@ class DatePickerField extends StatelessWidget {
     if (initial.isBefore(first)) initial = first;
     if (initial.isAfter(last)) initial = last;
 
-    final picked = await showDatePicker(
-      context: context,
+    final picked = await AppDatePicker.pickDate(
+      context,
       initialDate: initial,
       firstDate: first,
       lastDate: last,

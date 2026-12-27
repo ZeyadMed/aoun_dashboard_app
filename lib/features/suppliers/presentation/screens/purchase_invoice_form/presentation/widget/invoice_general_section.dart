@@ -108,8 +108,8 @@ class _DueDateField extends StatelessWidget {
   Future<void> _pick(BuildContext context) async {
     final first = controller.invoiceDate;
     final current = controller.dueDate;
-    final picked = await showDatePicker(
-      context: context,
+    final picked = await AppDatePicker.pickDate(
+      context,
       initialDate: current == null || current.isBefore(first) ? first : current,
       firstDate: first,
       lastDate: DateTime(first.year + 5),

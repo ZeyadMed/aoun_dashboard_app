@@ -10,6 +10,7 @@ import 'package:aoun_dashboard_app/core/service_locator/init/init.dart';
 import 'package:aoun_dashboard_app/core/theme/app_colors_scope.dart';
 import 'package:aoun_dashboard_app/core/theme/app_theme.dart';
 import 'package:aoun_dashboard_app/core/widgets/common_widget/impersonation_banner.dart';
+import 'package:aoun_dashboard_app/core/widgets/common_widget/system_nav_bar_area.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -90,11 +91,13 @@ class AounApp extends StatelessWidget {
                           data: media,
                           child: Directionality(
                             textDirection: ui.TextDirection.rtl,
-                            child: offline
-                                ? const OfflineScreen()
-                                : ImpersonationBanner(
-                                    child: child ?? const SizedBox.shrink(),
-                                  ),
+                            child: SystemNavBarArea(
+                              child: offline
+                                  ? const OfflineScreen()
+                                  : ImpersonationBanner(
+                                      child: child ?? const SizedBox.shrink(),
+                                    ),
+                            ),
                           ),
                         ),
                       );

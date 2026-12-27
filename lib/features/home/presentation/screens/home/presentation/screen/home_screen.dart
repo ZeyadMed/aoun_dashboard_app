@@ -6,6 +6,7 @@ import '../../../../../../../core/enum/status.dart';
 import '../../../../../../../core/extensions/extensions.dart';
 import '../../../../../../../core/permissions/permissions.dart';
 import '../../../../../../../core/service_locator/init/init.dart';
+import '../../../../../../../core/session/session_user_scope.dart';
 import '../../../../../../../core/widgets/common_widget/custom_app_bar.dart';
 import '../../../../../../../core/widgets/widgets.dart';
 import '../../../../../../representatives/presentation/shared/logic/sub_treasuries_bloc.dart';
@@ -23,6 +24,15 @@ import '../widget/home_my_treasury_card.dart';
 /// التنقّل لباقي الموديولات من الـ drawer ([AppDrawerShell]).
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) =>
+      const SessionUserScope(child: _HomeContent());
+}
+
+/// المحتوى حسب صلاحيات المستخدم الحالي.
+class _HomeContent extends StatelessWidget {
+  const _HomeContent();
 
   @override
   Widget build(BuildContext context) {

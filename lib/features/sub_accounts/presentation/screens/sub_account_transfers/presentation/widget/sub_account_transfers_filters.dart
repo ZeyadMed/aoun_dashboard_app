@@ -27,8 +27,8 @@ class SubAccountTransfersFilters extends StatelessWidget {
       final now = DateTime.now();
       final from = filter.from;
       final to = filter.to;
-      final range = await showDateRangePicker(
-        context: context,
+      final range = await AppDatePicker.pickRange(
+        context,
         firstDate: DateTime(now.year - 5),
         lastDate: DateTime(now.year + 1),
         initialDateRange: from != null && to != null

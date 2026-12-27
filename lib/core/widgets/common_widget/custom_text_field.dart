@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import '../../helpers/helpers.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/text_styles.dart';
 import '../widgets.dart';
@@ -82,18 +83,10 @@ class _CustomtextfieldState extends State<Customtextfield> {
   }
 
   Future<void> _selectDate(BuildContext context) async {
-    final DateTime? pickedDate = await showDatePicker(
-      context: context,
+    final DateTime? pickedDate = await AppDatePicker.pickDate(
+      context,
       initialDate: DateTime.now(),
       firstDate: DateTime(1900),
-      builder: (BuildContext context, Widget? child) {
-        return Theme(
-          data: ThemeData(
-            colorScheme: ColorScheme.light(primary: AppColors.primaryColor),
-          ),
-          child: child!,
-        );
-      },
       lastDate: DateTime(2200),
     );
 

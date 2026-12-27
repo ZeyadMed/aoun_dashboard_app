@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../../core/helpers/helpers.dart';
 import '../../../../../core/theme/app_colors.dart';
 import '../../../../../core/theme/app_text_theme.dart';
 import '../../../../../core/widgets/widgets.dart';
@@ -298,8 +299,8 @@ class DirectDateField extends StatelessWidget {
     if (initial.isBefore(first)) initial = first;
     if (initial.isAfter(last)) initial = last;
 
-    final picked = await showDatePicker(
-      context: context,
+    final picked = await AppDatePicker.pickDate(
+      context,
       initialDate: initial,
       firstDate: first,
       lastDate: last,
