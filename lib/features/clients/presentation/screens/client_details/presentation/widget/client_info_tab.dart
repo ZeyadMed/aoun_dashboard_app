@@ -34,7 +34,7 @@ class ClientInfoTab extends StatelessWidget {
         AppInfoRowData(Icons.tag, 'clients.client_code'.tr(), client.clientCode!,
             isLtr: true),
       AppInfoRowData(Icons.phone_outlined, 'clients.phone'.tr(),
-          client.phoneNumber,
+          AppFormat.phone(client.phoneNumber),
           isLtr: true),
       if (client.whatsappNumber != null)
         AppInfoRowData(Icons.chat_outlined, 'clients.whatsapp_number'.tr(),

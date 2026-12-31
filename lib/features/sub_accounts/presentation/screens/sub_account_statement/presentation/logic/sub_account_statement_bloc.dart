@@ -6,6 +6,7 @@ import '../../../../../data/sub_accounts_data_source.dart';
 import '../../../../../models/sub_account_change.dart';
 import '../../../../../models/sub_account_model.dart';
 import '../../../../../models/sub_account_voucher_model.dart';
+import '../../../../shared/sub_account_statements_loader.dart';
 
 export '../../../../../../representatives/presentation/shared/logic/paged_search_bloc.dart';
 
@@ -42,6 +43,10 @@ class SubAccountStatementBloc extends PagedSearchBloc<SubAccountVoucher> {
       return Right(statement.vouchers);
     });
   }
+
+  /// الكشف بكل سنداته — لملف المشاركة.
+  Future<Either<Failure, SubAccountStatement>> fetchAll() =>
+      fetchSubAccountStatement(_dataSource, subAccountId);
 
   @override
   Object? keyOf(SubAccountVoucher item) => item.id;

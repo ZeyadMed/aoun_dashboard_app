@@ -88,7 +88,7 @@ class _SupplierFormViewState extends State<SupplierFormView> {
       listenWhen: (p, c) => p.status != c.status,
       listener: _onState,
       child: Padding(
-        padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+        padding: EdgeInsets.only(bottom: context.sheetBottomInset),
         child: Center(
           heightFactor: 1,
           child: ConstrainedBox(
@@ -124,10 +124,14 @@ class _SupplierFormViewState extends State<SupplierFormView> {
                             required: true,
                             keyboardType: TextInputType.phone,
                             inputFormatters: AppInputFormatters.phone(),
+                            helperText: 'common.phone_hint'.tr(),
                             prefixIcon: Icons.phone_outlined,
                             validator: (value) =>
                                 _phoneServerError ??
-                                ClientFormValidators.phone(value),
+                                ClientFormValidators.phone(
+                                  value,
+                                  original: widget.supplier?.phoneNumber,
+                                ),
                             onChanged: (_) {
                               if (_phoneServerError != null) {
                                 setState(() => _phoneServerError = null);

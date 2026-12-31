@@ -16,12 +16,13 @@ abstract final class ClientFormValidators {
   static String? required(String? value) =>
       Validators.validateEmpty(value?.trim());
 
-  /// موبايل مصري مطلوب (11 رقم يبدأ بـ 010/011/012/015).
-  static String? phone(String? value) =>
-      Validators.phoneNumberValidator(value?.trim());
+  /// مطلوب: مصري محلي أو دولي بكود الدولة. [original] الرقم المحفوظ في
+  /// التعديل.
+  static String? phone(String? value, {String? original}) =>
+      Validators.phoneNumberValidator(value?.trim(), original: original);
 
-  static String? optionalPhone(String? value) =>
-      _isEmpty(value) ? null : Validators.phoneNumberValidator(value!.trim());
+  static String? optionalPhone(String? value, {String? original}) =>
+      _isEmpty(value) ? null : phone(value, original: original);
 
   static String? optionalEmail(String? value) =>
       _isEmpty(value) ? null : Validators.emailValidator(value!.trim());

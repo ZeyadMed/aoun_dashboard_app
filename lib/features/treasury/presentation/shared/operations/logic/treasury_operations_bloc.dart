@@ -14,6 +14,10 @@ export 'treasury_operations_event.dart';
 ///
 /// أي عملية في الموديول بتغيّر الحركات أو الأرصدة بعدها، فالليستة بتتحدّث
 /// مع كل تغيير في [TreasuryChangeNotifier].
+///
+/// من غير خزنة محددة السيرفر مش بيرجّع حركات خزنة أرباح الشركة: أي عملية
+/// على حساب الشركة ليها حركة هناك وحركة في الخزنة الحقيقية، فكانت بتظهر
+/// مرتين.
 class TreasuryOperationsBloc extends PagedSearchBloc<TreasuryOperation> {
   final TreasuriesDataSource _dataSource;
 

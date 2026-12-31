@@ -16,6 +16,7 @@ class ClientContractCard extends StatelessWidget {
     required this.contract,
     required this.onTap,
     this.onCollect,
+    this.onRemind,
     this.showPurchasePrice = false,
   });
 
@@ -24,6 +25,9 @@ class ClientContractCard extends StatelessWidget {
 
   /// زرار "تحصيل" — `null` بيخفيه (عقد مش نشط أو مفيش صلاحية).
   final VoidCallback? onCollect;
+
+  /// زرار "تذكير" بالواتساب — `null` بيخفيه (العقد مش نشط أو مفيش باقي).
+  final VoidCallback? onRemind;
 
   /// `purchasePrice` (تكلفة العقد) للأدمن بس.
   final bool showPurchasePrice;
@@ -106,28 +110,74 @@ class ClientContractCard extends StatelessWidget {
               ),
               SizedBox(height: 8.h),
               _Meta(contract: contract, showPurchasePrice: showPurchasePrice),
-              if (onCollect != null) ...[
+              if (onCollect != null || onRemind != null) ...[
                 SizedBox(height: 10.h),
-                ElevatedButton.icon(
-                  onPressed: onCollect,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.mainAppColor,
-                    foregroundColor: Colors.white,
-                    minimumSize: Size(double.infinity, 40.h),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10.r),
-                    ),
-                  ),
-                  icon: Icon(Icons.payments_outlined, size: 18.sp),
-                  label: Text(
-                    'installments.collect'.tr(),
-                    style: AppTextTheme.buttonSmall,
-                  ),
+                Row(
+                  spacing: 8.w,
+                  children: [
+                    if (onCollect != null)
+                      Expanded(
+                        flex: 3,
+                        child: _CardButton(
+                          label: 'installments.collect'.tr(),
+                          icon: Icons.payments_outlined,
+                          color: AppColors.mainAppColor,
+                          onPressed: onCollect!,
+                        ),
+                      ),
+                    if (onRemind != null)
+                      Expanded(
+                        flex: 2,
+                        child: _CardButton(
+                          label: 'clients.remind'.tr(),
+                          icon: Icons.chat_outlined,
+                          color: AppColors.success,
+                          onPressed: onRemind!,
+                        ),
+                      ),
+                  ],
                 ),
               ],
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _CardButton extends StatelessWidget {
+  const _CardButton({
+    required this.label,
+    required this.icon,
+    required this.color,
+    required this.onPressed,
+  });
+
+  final String label;
+  final IconData icon;
+  final Color color;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return ElevatedButton.icon(
+      onPressed: onPressed,
+      style: ElevatedButton.styleFrom(
+        backgroundColor: color,
+        foregroundColor: Colors.white,
+        minimumSize: Size(double.infinity, 40.h),
+        padding: EdgeInsets.symmetric(horizontal: 8.w),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(10.r),
+        ),
+      ),
+      icon: Icon(icon, size: 18.sp),
+      label: Text(
+        label,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: AppTextTheme.buttonSmall,
       ),
     );
   }

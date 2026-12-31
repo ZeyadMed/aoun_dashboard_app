@@ -10,16 +10,17 @@ import '../../../../../../../core/router/app_router.dart';
 import '../../../../../../../core/service_locator/init/init.dart';
 import '../../../../../../../core/theme/app_colors.dart';
 import '../../../../../../../core/theme/app_text_theme.dart';
+import '../../../../../../clients/presentation/shared/reminder/client_reminder_sheet.dart';
 import '../../../../../models/contract_details_model.dart';
 import '../logic/contract_actions_bloc.dart';
 import 'contract_confirm_dialogs.dart';
 import 'contract_share_sheet.dart';
 
-enum _MenuAction { edit, cancel, delete, share }
+enum _MenuAction { edit, cancel, delete, share, remind }
 
 /// قايمة (⋮) العقد.
 ///
-/// المشاركة متاحة لأي حد يقدر يشوف العقد. التعديل والإلغاء والحذف محتاجين
+/// المشاركة والتذكير (لو العقد عليه باقي) متاحين لأي حد يقدر يشوف العقد. التعديل والإلغاء والحذف محتاجين
 /// `Clients.FullAccess`، وكل واحد بيظهر بس لو حالة العقد تسمح بيه.
 /// أثناء تنفيذ أكشن بيظهر مؤشر تحميل مكان القايمة.
 class ContractDetailsMenu extends StatelessWidget {
@@ -59,6 +60,13 @@ class ContractDetailsMenu extends StatelessWidget {
 
       case _MenuAction.share:
         await ContractShareSheet.show(context, details: details);
+
+      case _MenuAction.remind:
+        await ClientReminderSheet.show(
+          context,
+          clientId: clientId,
+          contractId: details.id,
+        );
     }
   }
 
@@ -99,6 +107,12 @@ class ContractDetailsMenu extends StatelessWidget {
               Icons.share_outlined,
               'contracts.share'.tr(),
             ),
+            if (details.canCollect)
+              _item(
+                _MenuAction.remind,
+                Icons.chat_outlined,
+                'client_reminder.contract_action'.tr(),
+              ),
             if (canManage && details.isCancellable) ...[
               const PopupMenuDivider(),
               _item(

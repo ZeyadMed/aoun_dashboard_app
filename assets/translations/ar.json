@@ -75,14 +75,17 @@
     "month_9": "سبتمبر",
     "month_10": "أكتوبر",
     "month_11": "نوفمبر",
-    "month_12": "ديسمبر"
+    "month_12": "ديسمبر",
+    "phone_hint": "لرقم خارج مصر اكتب كود الدولة، مثل +966 أو +965",
+    "pdf_preparing": "جاري تجهيز الملف...",
+    "pdf_failed": "تعذّر تجهيز ملف PDF، حاول مرة أخرى."
   },
   "noInternet": "لا يوجد اتصال بالإنترنت",
   "noInternetSub": "تأكد من الاتصال بالشبكة وحاول مرة أخرى",
   "fieldEmpty": "هذا الحقل مطلوب",
   "phoneNumberEmpty": "من فضلك أدخل رقم الموبايل",
   "phoneNumberLength": "رقم الموبايل يجب أن يتكون من 11 رقماً",
-  "invalidPhoneNumberFormat": "رقم الموبايل غير صحيح، يجب أن يبدأ بـ 010 أو 011 أو 012 أو 015",
+  "invalidPhoneNumberFormat": "الرقم المصري 11 رقم يبدأ بـ 010 أو 011 أو 012 أو 015، ولأي دولة تانية ابدأ بكود الدولة مثل +966",
   "emailMustBeNotEmpty": "من فضلك أدخل البريد الإلكتروني",
   "enter_vaild_email": "البريد الإلكتروني غير صحيح",
   "nationalIdEmpty": "من فضلك أدخل الرقم القومي",
@@ -144,7 +147,7 @@
     "impersonate_confirm": "الدخول بحساب {name} لمدة ساعتين؟"
   },
   "home": {
-    "title": "الرئيسية",
+    "title": "الصفحة الرئيسية",
     "balance_check_tooltip": "فحص التوازن المالي",
     "see_all": "عرض الكل ({count})",
     "section_error": "تعذّر تحميل هذا القسم",
@@ -219,7 +222,8 @@
       "invoices_count": "{count} فاتورة",
       "total_assets": "إجمالي الأصول",
       "total_obligations": "إجمالي الالتزامات",
-      "empty_details": "لا توجد تفاصيل"
+      "empty_details": "لا توجد تفاصيل",
+      "remaining_profit": "الأرباح الباقية (لم تُحصّل بعد)"
     }
   },
   "orders": {
@@ -496,7 +500,6 @@
     "remaining": "الباقي: {amount}",
     "overdue_banner": "متأخر {count} قسط ({amount}) منذ {days} يوم",
     "remind": "تذكير",
-    "reminder_message": "السيد/ {name}، نذكركم بوجود {count} قسط متأخر بإجمالي {amount} منذ {days} يوم. برجاء السداد.",
     "blacklist_title": "القائمة السوداء",
     "blacklist_empty_title": "لا يوجد عملاء متعثرون",
     "blacklist_empty_sub": "لا توجد أقساط متأخرة حالياً.",
@@ -1083,7 +1086,8 @@
     "status_label": "الحالة",
     "commission_rate": "نسبة العمولة",
     "commission_rate_hint": "بتتطبق على العقود الجديدة فقط",
-    "rating": "التقييم"
+    "rating": "التقييم",
+    "remaining_profit_value": "الربح الباقي: {remaining} (المحصّل {collected})"
   },
   "treasury_common": {
     "treasury": "الخزنة",
@@ -1708,7 +1712,7 @@
     "company": "الشركة",
     "company_card_sub": "رصيد الشركة ونصيبها من الأرباح",
     "company_balance": "رصيد الشركة",
-    "company_statement_title": "كشف أرباح الشركة",
+    "company_statement_title": "كشف حساب الشركة",
     "capital": "رأس المال",
     "capital_value": "رأس المال: {amount}",
     "ownership": "نسبة الملكية {percent}",
@@ -1879,7 +1883,17 @@
       "transfer_out": "تحويل إلى {treasury}",
       "deposit": "إيداع في رصيد الشركة",
       "withdrawal": "سحب من رصيد الشركة"
-    }
+    },
+    "company_kind": {
+      "deposit": "إيداعات",
+      "withdrawal": "سحب",
+      "profit": "أرباح"
+    },
+    "company_kind_total": "إجمالي {kind}: {amount} ({count} حركة)",
+    "company_kind_sum": "إجمالي {kind}",
+    "company_kind_label": "النوع",
+    "company_details": "البيان",
+    "company_balance_after": "رصيد الشركة بعدها"
   },
   "sub_accounts": {
     "title": "الحسابات الفرعية",
@@ -1975,7 +1989,21 @@
     "voucher_confirm_title": "تأكيد السند",
     "voucher_confirm_disburse": "صرف {amount} من خزنة \"{treasury}\" لحساب \"{name}\"؟",
     "voucher_confirm_collect": "توريد {amount} من حساب \"{name}\" لخزنة \"{treasury}\"؟",
-    "name_max": "الاسم لا يزيد عن 200 حرف"
+    "name_max": "الاسم لا يزيد عن 200 حرف",
+    "share_all": "مشاركة كل الحسابات PDF",
+    "share_statement": "مشاركة الكشف PDF",
+    "pdf_title": "كشف الحسابات الفرعية",
+    "pdf_summary": "ملخص الحسابات",
+    "pdf_count": "عدد الحسابات",
+    "pdf_total_has": "إجمالي المبالغ عند الحسابات",
+    "pdf_total_owed": "إجمالي المبالغ المستحقة للحسابات",
+    "pdf_account": "بيانات الحساب",
+    "pdf_vouchers": "السندات",
+    "pdf_date": "التاريخ",
+    "pdf_amount": "المبلغ",
+    "pdf_balance_after": "الرصيد بعده",
+    "pdf_treasury": "الخزنة",
+    "pdf_notes": "ملاحظات"
   },
   "direct_contract": {
     "title_create": "عقد بيع مباشر جديد",
@@ -2105,6 +2133,7 @@
     "created_success": "تم إنشاء العقد المباشر بنجاح",
     "updated_success": "تم تعديل العقد المباشر بنجاح",
     "success_with_invoice": "{message} — فاتورة المورد {number}",
+    "already_saved": "العقد كان اتحفظ من محاولة سابقة. راجع بياناته، لأن آخر تغيير ممكن ميكونش اتحفظ",
     "create_failed": "تعذّر إنشاء العقد",
     "update_failed": "تعذّر تعديل العقد",
     "details_failed": "تعذّر تحميل تفاصيل العقد",
@@ -2170,5 +2199,28 @@
     "paid_exceeds_hint": "لا يمكن أن يتجاوز إجمالي الفاتورة.",
     "treasury_required": "اختر الخزنة عند تسجيل مبلغ مدفوع",
     "treasury_required_hint": "اختر الخزنة التي يُصرف منها المبلغ المدفوع."
+  },
+  "invalidInternationalPhone": "رقم الموبايل غير صحيح، راجع كود الدولة والرقم",
+  "client_reminder": {
+    "title": "تذكير بالسداد",
+    "open_total": "تذكير بإجمالي المتأخرات",
+    "send_total": "إرسال إجمالي المتأخرات",
+    "send_contract": "إرسال تذكير بالعقد",
+    "contract_action": "تذكير بالسداد",
+    "no_overdue": "لا توجد متأخرات عند هذا المندوب",
+    "empty_title": "لا يوجد مبلغ مطلوب",
+    "empty_sub": "لا توجد عقود نشطة عليها مبالغ متبقية",
+    "management": "الإدارة",
+    "contract_no": "عقد رقم {id}",
+    "greeting": "السيد/ {name}",
+    "contract_intro": "نذكركم بموقف السداد في {contract}:",
+    "overdue": "المبلغ المتأخر: {amount}",
+    "remaining": "المبلغ المتبقي: {amount}",
+    "total_intro": "نذكركم بالمبالغ المتأخرة على عقودكم:",
+    "contract_line": "• {contract}: {amount}",
+    "total_overdue": "إجمالي المتأخر: {amount}",
+    "total_remaining": "إجمالي المتبقي: {amount}",
+    "representative": "المندوب: {name}",
+    "closing": "برجاء السداد، وشكراً لتعاملكم معنا.\n{app}"
   }
 }

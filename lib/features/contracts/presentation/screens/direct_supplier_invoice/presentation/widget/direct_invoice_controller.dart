@@ -92,6 +92,7 @@ class DirectInvoiceController extends ChangeNotifier {
   final notes = TextEditingController();
 
   final Set<Object> _touched = {};
+  bool _dateTouched = false;
 
   // ─── الحسابات ────────────────────────────────────────────────
 
@@ -233,6 +234,14 @@ class DirectInvoiceController extends ChangeNotifier {
   }
 
   void setDate(DateTime value) {
+    _dateTouched = true;
+    invoiceDate = DateUtils.dateOnly(value);
+    notifyListeners();
+  }
+
+  /// تاريخ الفاتورة بيمشي مع تاريخ البيع لحد ما المستخدم يغيّره بنفسه.
+  void followSaleDate(DateTime value) {
+    if (_dateTouched) return;
     invoiceDate = DateUtils.dateOnly(value);
     notifyListeners();
   }

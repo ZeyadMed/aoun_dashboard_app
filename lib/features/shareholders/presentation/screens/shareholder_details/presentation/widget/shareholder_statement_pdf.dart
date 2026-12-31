@@ -8,7 +8,7 @@ import '../../../../../../../core/theme/app_colors.dart';
 import '../../../../../models/statement_models.dart';
 
 /// كشف حساب المساهم كملف PDF (A4): بيانات المساهم والفترة، والإجماليات،
-/// وجدول الحركات.
+/// وجدول الحركات بملاحظاتها.
 abstract final class ShareholderStatementPdf {
   const ShareholderStatementPdf._();
 
@@ -21,18 +21,15 @@ abstract final class ShareholderStatementPdf {
     final pageTheme = await AppPdf.pageTheme();
     final s = statement.shareholder;
     final period = filter.period;
+    final notes = s.notes?.trim() ?? '';
 
     doc.addPage(
       pw.MultiPage(
         pageTheme: pageTheme,
+        maxPages: AppPdf.maxPages,
         footer: AppPdf.pageFooter,
         build: (context) => [
-          pw.Text(title, style: AppPdfStyle.title),
-          pw.SizedBox(height: 4),
-          pw.Text(
-            '${'app.name'.tr()} · ${AppFormat.dateTime(DateTime.now())}',
-            style: AppPdfStyle.caption,
-          ),
+          AppPdf.header(title),
           AppPdf.sectionTitle('shareholders.pdf_shareholder'.tr()),
           AppPdf.fieldsGrid([
             ('shareholders.name'.tr(), s.name),
@@ -51,6 +48,11 @@ abstract final class ShareholderStatementPdf {
             if (filter.type != null)
               ('shareholders.entry_type_label'.tr(), filter.type!.label),
           ]),
+          if (notes.isNotEmpty) ...[
+            pw.Text('shareholders.notes'.tr(), style: AppPdfStyle.label),
+            pw.SizedBox(height: 2),
+            pw.Text(notes, style: AppPdfStyle.cell),
+          ],
           AppPdf.sectionTitle('shareholders.pdf_totals'.tr()),
           AppPdf.fieldsGrid([
             (
@@ -92,7 +94,8 @@ abstract final class ShareholderStatementPdf {
                 AppPdfColumn('shareholders.entry_type_label'.tr(), flex: 2.4),
                 AppPdfColumn('shareholders.amount'.tr(), flex: 2.2),
                 AppPdfColumn('shareholders.capital_after'.tr(), flex: 2.2),
-                AppPdfColumn('shareholders.treasury'.tr(), flex: 2.2),
+                AppPdfColumn('shareholders.treasury'.tr(), flex: 2),
+                AppPdfColumn('shareholders.notes'.tr(), flex: 3),
               ],
               rows: [
                 for (final e in statement.entries.data)
@@ -119,6 +122,7 @@ abstract final class ShareholderStatementPdf {
                           : '—',
                     ),
                     AppPdf.cell(e.treasuryName.isEmpty ? '-' : e.treasuryName),
+                    AppPdf.cell(AppPdf.notes(e.notes)),
                   ],
               ],
             ),

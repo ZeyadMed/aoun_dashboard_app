@@ -93,7 +93,7 @@ class _ChangePasswordSheetState extends State<ChangePasswordSheet> {
         return Padding(
           // الكيبورد بيزق الـ sheet لفوق بدل ما يغطي الحقول.
           padding: EdgeInsets.only(
-            bottom: MediaQuery.of(context).viewInsets.bottom,
+            bottom: context.sheetBottomInset,
           ),
           child: SingleChildScrollView(
             padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 20.h),

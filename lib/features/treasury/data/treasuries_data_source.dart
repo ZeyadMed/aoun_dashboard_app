@@ -34,7 +34,8 @@ abstract interface class TreasuriesDataSource {
   /// 400 لو عليها حركات أو سندات — البديل إيقافها.
   Future<Either<Failure, String?>> deleteTreasury(int id);
 
-  /// الأحدث الأول. [treasuryId] = `null` → كل الخزن (المسموحة).
+  /// الأحدث الأول. [treasuryId] = `null` → كل الخزن (المسموحة) من غير خزنة
+  /// أرباح الشركة.
   Future<Either<Failure, PaginatedResponse<TreasuryOperation>>> getOperations({
     required PageParams page,
     int? treasuryId,

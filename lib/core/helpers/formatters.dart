@@ -162,15 +162,30 @@ abstract final class AppFormat {
     return DateTime.tryParse(value.toString());
   }
 
-  /// رقم موبايل مصري بصيغة واتساب الدولية من غير `+`.
+  /// رقم موبايل للعرض: من غيرها `+966...` بتظهر في الـ RTL و`+` على
+  /// اليمين بعد الرقم.
+  static String phone(String? value) {
+    final text = value?.trim() ?? '';
+    return text.startsWith('+') ? '\u200E$text' : text;
+  }
+
+  /// رقم الموبايل بصيغة واتساب الدولية من غير `+`. بيشيل أي رموز أو
+  /// مسافات الأول.
   ///
-  /// `01012345678` → `201012345678`. بيشيل أي رموز أو مسافات الأول.
+  /// - المصري: `01012345678` → `201012345678`.
+  /// - الدولي: `+966512345678` أو `00966512345678` → `966512345678`.
   static String whatsappNumber(String? phone) {
     if (phone == null) return '';
-    final digits = phone.replaceAll(RegExp(r'[^0-9]'), '');
+    final raw = phone.toEnglishDigits.trim();
+    final digits = raw.replaceAll(RegExp(r'[^0-9]'), '');
     if (digits.isEmpty) return '';
-    if (digits.startsWith('20')) return digits;
+    if (raw.startsWith('+')) return digits;
+    if (digits.startsWith('00')) return digits.substring(2);
     if (digits.startsWith('0')) return '20${digits.substring(1)}';
+    // مصري من غير الصفر: 1012345678.
+    if (RegExp(r'^1[0125]\d{8}$').hasMatch(digits)) return '20$digits';
+    // 11 رقم أو أكتر من غير صفر في الأول = كود الدولة موجود بالفعل.
+    if (digits.length >= 11) return digits;
     return '20$digits';
   }
 
@@ -224,15 +239,48 @@ class DecimalInputFormatter extends TextInputFormatter {
   }
 }
 
+/// بيسيب الأرقام و`+` واحدة في الأول، ويشيل المسافات والشرط (عشان لصق رقم
+/// زي `+966 51 234 5678` يشتغل).
+///
+/// الحد 17 = `00` + أطول رقم دولي (15).
+class PhoneInputFormatter extends TextInputFormatter {
+  static const int maxLength = 17;
+
+  static String _clean(String text) {
+    // اللصق من جهات الاتصال ممكن يجيب علامات اتجاه مخفية قبل الـ `+`.
+    final kept = text.replaceAll(RegExp(r'[^0-9+]'), '');
+    final digits = kept.replaceAll('+', '');
+    return kept.startsWith('+') ? '+$digits' : digits;
+  }
+
+  @override
+  TextEditingValue formatEditUpdate(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
+    final text = _clean(newValue.text);
+    if (text.length > maxLength) return oldValue;
+    if (text == newValue.text) return newValue;
+
+    final end = newValue.selection.end;
+    final cursor = end < 0
+        ? text.length
+        : _clean(newValue.text.substring(0, end)).length.clamp(0, text.length);
+    return TextEditingValue(
+      text: text,
+      selection: TextSelection.collapsed(offset: cursor),
+    );
+  }
+}
+
 /// فورماترات جاهزة لحقول الأرقام في كل الفورمز.
 abstract final class AppInputFormatters {
   const AppInputFormatters._();
 
-  /// موبايل: أرقام إنجليزية بس، 11 رقم.
+  /// موبايل: أرقام إنجليزية بس مع `+` اختيارية في الأول لكود الدولة.
   static List<TextInputFormatter> phone() => [
         EnglishDigitsInputFormatter(),
-        FilteringTextInputFormatter.digitsOnly,
-        LengthLimitingTextInputFormatter(11),
+        PhoneInputFormatter(),
       ];
 
   /// الرقم القومي: أرقام إنجليزية بس، 14 رقم.

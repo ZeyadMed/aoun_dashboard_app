@@ -1,6 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
 import '../../theme/app_colors.dart';
-import '../../theme/text_styles.dart';
 import '../widgets.dart';
 import 'package:flutter/material.dart';
 
@@ -28,12 +27,10 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      title: LocalizedLabel(
-        text: title ?? "Not Found".tr(),
-        style: titleStyle ?? TextStyles.darkBold20,
-      ),
+      title: AppBarTitle((title ?? 'Not Found').tr(), style: titleStyle),
       backgroundColor: backgroundColor ?? AppColors.bgSecondary,
       foregroundColor: foregroundColor ?? AppColors.mainAppColor,
+      systemOverlayStyle: AppBarTitle.overlayStyle(context),
       forceMaterialTransparency: true,
       elevation: 0,
       centerTitle: true,

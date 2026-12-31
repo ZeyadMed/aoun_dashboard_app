@@ -55,9 +55,13 @@ class ShareholderFormFields extends StatelessWidget {
               label: 'shareholders.phone',
               controller: c.phone,
               required: true,
-              validator: (v) => Validators.validateEmpty(v?.trim()),
+              validator: (v) => Validators.phoneNumberValidator(
+                v?.trim(),
+                original: edit?.phoneNumber,
+              ),
               keyboardType: TextInputType.phone,
               inputFormatters: AppInputFormatters.phone(),
+              helperText: 'common.phone_hint'.tr(),
               prefixIcon: Icons.phone_outlined,
             ),
             AppFormField(

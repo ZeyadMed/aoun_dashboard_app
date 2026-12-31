@@ -56,7 +56,7 @@ class SupplierCard extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          supplier.phoneNumber,
+                          AppFormat.phone(supplier.phoneNumber),
                           maxLines: 1,
                           textDirection: TextDirection.ltr,
                           style: AppTextTheme.caption,

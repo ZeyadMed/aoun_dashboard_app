@@ -13,8 +13,9 @@ import '../../../../shared/logic/shareholder_actions_bloc.dart';
 import '../logic/company_statement_bloc.dart';
 import '../widget/company_statement_body.dart';
 import '../widget/company_statement_listener.dart';
+import '../widget/company_statement_share_action.dart';
 
-/// كشف أرباح الشركة: رصيدها، والحركات، وزرار "إيداع / سحب".
+/// كشف حساب الشركة: رصيدها، والحركات (إيداعات / سحب / أرباح)، ومشاركة PDF، وزرار "إيداع / سحب".
 class CompanyStatementScreen extends StatelessWidget {
   const CompanyStatementScreen({super.key});
 
@@ -42,7 +43,10 @@ class CompanyStatementScreen extends StatelessWidget {
       ],
       child: CompanyStatementListener(
         child: Scaffold(
-          appBar: const CustomAppBar(title: _title),
+          appBar: const CustomAppBar(
+            title: _title,
+            actions: [CompanyStatementShareAction()],
+          ),
           body: const CompanyStatementBody(),
           floatingActionButton: permissions.canEditShareholders
               ? Builder(

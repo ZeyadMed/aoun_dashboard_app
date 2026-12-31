@@ -8,6 +8,7 @@ import '../../../../../../../core/permissions/permissions.dart';
 import '../../../../../../../core/service_locator/init/init.dart';
 import '../../../../../../../core/theme/app_colors.dart';
 import '../../../../../../../core/theme/app_text_theme.dart';
+import '../../../../../../../core/widgets/widgets.dart';
 import '../../../../../models/supplier_model.dart';
 import '../../../../shared/logic/supplier_actions_bloc.dart';
 import '../../../../shared/supplier_delete_dialog.dart';
@@ -28,14 +29,13 @@ class SupplierStatementAppBar extends StatelessWidget {
 
     return SliverAppBar(
       pinned: true,
+      systemOverlayStyle: AppBarTitle.overlayStyle(context),
       backgroundColor: AppColors.bgPrimary,
       surfaceTintColor: Colors.transparent,
       foregroundColor: AppColors.mainAppColor,
       centerTitle: true,
-      title: Text(
+      title: AppBarTitle(
         s?.fullName ?? 'suppliers.statement_title'.tr(),
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
         style: AppTextTheme.h4,
       ),
       actions: [

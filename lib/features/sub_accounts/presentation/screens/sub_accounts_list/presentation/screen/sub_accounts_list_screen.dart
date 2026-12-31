@@ -17,6 +17,7 @@ import '../widget/sub_accounts_add_fab.dart';
 import '../widget/sub_accounts_body.dart';
 import '../widget/sub_accounts_filters.dart';
 import '../widget/sub_accounts_list_listener.dart';
+import '../widget/sub_accounts_share_action.dart';
 
 /// ليستة الحسابات الفرعية — `SubAccounts.View`. المندوب بيشوف حساباته
 /// بس ومفيش فلتر مالك.
@@ -72,6 +73,7 @@ class _SubAccountsListView extends StatelessWidget {
               onPressed: () => context.push(AppRouter.subAccountVouchers),
               icon: Icon(Icons.receipt_long_outlined, size: 24.sp),
             ),
+            const SubAccountsShareAction(),
           ],
         ),
         floatingActionButton: const SubAccountsAddFab(),

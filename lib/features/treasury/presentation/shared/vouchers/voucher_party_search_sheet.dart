@@ -64,7 +64,7 @@ class _PartySearchContentState extends State<_PartySearchContent> {
     final bloc = context.read<VoucherPartySearchBloc>();
 
     return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      padding: EdgeInsets.only(bottom: context.sheetBottomInset),
       child: SizedBox(
         height: context.screenHeight * 0.8,
         child: Center(

@@ -37,6 +37,23 @@ abstract final class AppPdf {
         theme: await _loadTheme(),
       );
 
+  /// أقصى عدد صفحات لـ `pw.MultiPage` — الافتراضي 20 وبيرمي exception لو
+  /// الجدول أطول.
+  static const int maxPages = 2000;
+
+  /// رأس الملف: العنوان وتحته اسم التطبيق ووقت التجهيز.
+  static pw.Widget header(String title) => pw.Column(
+        crossAxisAlignment: pw.CrossAxisAlignment.start,
+        children: [
+          pw.Text(title, style: AppPdfStyle.title),
+          pw.SizedBox(height: 4),
+          pw.Text(
+            '${'app.name'.tr()} · ${AppFormat.dateTime(DateTime.now())}',
+            style: AppPdfStyle.caption,
+          ),
+        ],
+      );
+
   /// لون من [AppColors] بصيغة الـ PDF.
   static PdfColor color(Color color) => PdfColor.fromInt(color.toARGB32());
 
@@ -113,6 +130,16 @@ abstract final class AppPdf {
           ),
       ],
     );
+  }
+
+  /// ملاحظات لخلية جدول: سطر واحد متصل، و`-` لو فاضية.
+  ///
+  /// الصف في `pw.Table` مبيتقسمش على صفحتين، فالنص الطويل جداً بيتقص عشان
+  /// ميبقاش أطول من الصفحة.
+  static String notes(String? value, {int max = 600}) {
+    final text = (value ?? '').replaceAll(RegExp(r'\s+'), ' ').trim();
+    if (text.isEmpty) return '-';
+    return text.length <= max ? text : '${text.substring(0, max)}…';
   }
 
   /// نص خلية في [table].

@@ -62,18 +62,35 @@ class Validators {
     return null;
   }
 
-  static String? phoneNumberValidator(String? phoneNumber) {
+  /// رقم مصري محلي (`01012345678`)، أو أي رقم دولي بكود الدولة
+  /// (`+966512345678` أو `00966512345678`).
+  ///
+  /// [original]: الرقم المحفوظ في التعديل — لو متغيّرش بيعدّي حتى لو قديم
+  /// ومش مطابق (زي السيرفر).
+  static String? phoneNumberValidator(String? phoneNumber, {String? original}) {
     if (phoneNumber == null || phoneNumber.isEmpty) {
       return "phoneNumberEmpty".tr();
     }
-    if (phoneNumber.length != 11) {
-      return "phoneNumberLength".tr();
+    if (phoneNumber == original?.trim()) return null;
+
+    final international = RegExp(r'^(?:\+|00)(\d+)$').firstMatch(phoneNumber);
+    if (international != null) {
+      return _isInternationalNumber(international.group(1)!)
+          ? null
+          : "invalidInternationalPhone".tr();
     }
-    if (!RegExp(r'^01[0-2,5]\d{8}$').hasMatch(phoneNumber)) {
+
+    if (!RegExp(r'^01[0125]\d{8}$').hasMatch(phoneNumber)) {
       return "invalidPhoneNumberFormat".tr();
     }
     return null;
   }
+
+  /// كود الدولة + الرقم: 8–15 رقم ومبيبدأش بصفر (E.164). المصري لازم يبقى
+  /// موبايل صحيح.
+  static bool _isInternationalNumber(String digits) => digits.startsWith('20')
+      ? RegExp(r'^201[0125]\d{8}$').hasMatch(digits)
+      : RegExp(r'^[1-9]\d{7,14}$').hasMatch(digits);
 
   static String? locationValidator(String? location) {
     if (location == null || location.isEmpty) {

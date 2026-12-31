@@ -43,7 +43,7 @@ class ContractInfoTab extends StatelessWidget {
                   AppInfoRowData(
                     Icons.phone_outlined,
                     'contracts.phone'.tr(),
-                    supplier.phoneNumber,
+                    AppFormat.phone(supplier.phoneNumber),
                     isLtr: true,
                   ),
                 AppInfoRowData(

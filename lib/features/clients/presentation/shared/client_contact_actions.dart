@@ -6,29 +6,6 @@ import '../../../../core/helpers/helpers.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_theme.dart';
 
-/// بتبني رسايل الواتساب ومتفتحش تطبيقات بنفسها.
-abstract final class ClientReminder {
-  const ClientReminder._();
-
-  /// رسالة تذكير بالأقساط المتأخرة.
-  ///
-  /// المبالغ بتعدّي على [AppFormat.money] عشان الشكل يفضل زي باقي الشاشات.
-  static String message({
-    required String name,
-    required int overdueCount,
-    required num overdueAmount,
-    required int delayDays,
-  }) =>
-      'clients.reminder_message'.tr(
-        namedArgs: {
-          'name': name,
-          'count': '$overdueCount',
-          'amount': AppFormat.money(overdueAmount),
-          'days': '$delayDays',
-        },
-      );
-}
-
 /// زرار دائري صغير لأكشن تواصل واحد.
 class ContactActionButton extends StatelessWidget {
   const ContactActionButton({

@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../../../../core/helpers/helpers.dart';
 import '../../../../../../../core/theme/app_colors.dart';
 import '../../../../../../../core/theme/app_text_theme.dart';
 import '../../../../../../../core/widgets/widgets.dart';
@@ -78,7 +79,7 @@ class SubAccountCard extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          a.phoneNumber,
+                          AppFormat.phone(a.phoneNumber),
                           maxLines: 1,
                           textDirection: TextDirection.ltr,
                           style: AppTextTheme.caption,

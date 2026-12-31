@@ -11,6 +11,7 @@ import 'package:aoun_dashboard_app/features/clients/presentation/screens/client_
 import 'package:aoun_dashboard_app/features/clients/presentation/screens/client_form/presentation/logic/client_form_bloc.dart';
 import 'package:aoun_dashboard_app/features/clients/presentation/screens/clients_list/data/clients_list_data_source.dart';
 import 'package:aoun_dashboard_app/features/clients/presentation/screens/clients_list/presentation/logic/clients_list_bloc.dart';
+import 'package:aoun_dashboard_app/features/clients/presentation/shared/reminder/client_reminders_bloc.dart';
 import 'package:get_it/get_it.dart';
 
 /// موديول العملاء.
@@ -58,6 +59,9 @@ class ClientsServiceLocator {
     );
     getIt.registerFactory<ClientCollectBloc>(
       () => ClientCollectBloc(getIt()),
+    );
+    getIt.registerFactory<ClientRemindersBloc>(
+      () => ClientRemindersBloc(getIt()),
     );
     getIt.registerFactory<ClientFormBloc>(
       () => ClientFormBloc(getIt(), getIt()),

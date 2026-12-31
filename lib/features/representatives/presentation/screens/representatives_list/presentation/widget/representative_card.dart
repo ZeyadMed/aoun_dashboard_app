@@ -95,7 +95,7 @@ class _Header extends StatelessWidget {
               ),
               SizedBox(height: 2.h),
               Text(
-                rep.phoneNumber,
+                AppFormat.phone(rep.phoneNumber),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 textDirection: TextDirection.ltr,

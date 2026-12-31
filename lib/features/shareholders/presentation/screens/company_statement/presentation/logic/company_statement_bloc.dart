@@ -10,19 +10,22 @@ export '../../../../shared/logic/paged_report_bloc.dart';
 
 typedef CompanyStatementState = BaseReportState<CompanyStatement>;
 
-/// كشف أرباح الشركة بفلتر الفترة.
+/// كشف حساب الشركة بفلتر الفترة ونوع الحركة.
 class CompanyStatementBloc
-    extends PagedReportBloc<CompanyStatement, StatementPeriod> {
+    extends PagedReportBloc<CompanyStatement, CompanyStatementFilter> {
   final ShareholderProfitsDataSource _dataSource;
 
   CompanyStatementBloc(this._dataSource, ShareholderChangeNotifier changes)
-    : super(initialFilter: const StatementPeriod(), refreshOn: changes.figures);
+    : super(
+        initialFilter: const CompanyStatementFilter(),
+        refreshOn: changes.figures,
+      );
 
   @override
   Future<Either<Failure, CompanyStatement>> fetch(
     PageParams page,
-    StatementPeriod filter,
-  ) => _dataSource.getCompanyStatement(page: page, period: filter);
+    CompanyStatementFilter filter,
+  ) => _dataSource.getCompanyStatement(page: page, filter: filter);
 
   @override
   PaginatedResponse<Object?> pageOf(CompanyStatement report) => report.entries;

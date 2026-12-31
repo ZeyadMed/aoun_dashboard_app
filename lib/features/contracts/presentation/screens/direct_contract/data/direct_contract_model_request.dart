@@ -337,10 +337,15 @@ class DirectContractSaveResult extends Equatable {
   final int? clientId;
   final String? invoiceNumber;
 
+  /// السيرفر رجّع عقد محفوظ من محاولة سابقة بنفس المفتاح — الطلب ده نفسه
+  /// ماحفظش حاجة.
+  final bool replayed;
+
   const DirectContractSaveResult({
     required this.id,
     this.clientId,
     this.invoiceNumber,
+    this.replayed = false,
   });
 
   factory DirectContractSaveResult.fromJson(Map<String, dynamic> json) {
@@ -350,6 +355,7 @@ class DirectContractSaveResult extends Equatable {
       id: AppJson.toInt(json['id']) ?? 0,
       clientId: AppJson.toInt(json['clientId']),
       invoiceNumber: number == null || number.isEmpty ? null : number,
+      replayed: AppJson.toBool(json['replayed']) ?? false,
     );
   }
 
@@ -357,8 +363,9 @@ class DirectContractSaveResult extends Equatable {
     id: id,
     clientId: clientId,
     invoiceNumber: invoiceNumber,
+    replayed: replayed,
   );
 
   @override
-  List<Object?> get props => [id, clientId, invoiceNumber];
+  List<Object?> get props => [id, clientId, invoiceNumber, replayed];
 }

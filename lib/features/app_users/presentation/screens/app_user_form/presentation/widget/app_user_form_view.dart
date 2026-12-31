@@ -73,6 +73,7 @@ class _AppUserFormViewState extends State<AppUserFormView> {
                   AppUserFormFields(
                     email: _email,
                     phone: _phone,
+                    originalPhone: widget.initial?.phoneNumber,
                     password: _password,
                     role: _role,
                     onRoleChanged: (r) => setState(() => _role = r),

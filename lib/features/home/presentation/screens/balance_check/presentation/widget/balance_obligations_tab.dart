@@ -75,6 +75,22 @@ class BalanceObligationsTab extends StatelessWidget {
             ),
           ],
         ),
+        // للعرض بس: مش جزء من إجمالي الالتزامات.
+        if (p.remainingProfit != null)
+          BalanceSection(
+            icon: Icons.hourglass_bottom_rounded,
+            title: 'home.balance.remaining_profit'.tr(),
+            total: p.remainingProfit!,
+            lines: [
+              for (final r in p.remainingByRepresentative)
+                BalanceLine(
+                  title: r.isManagement
+                      ? 'contracts.management'.tr()
+                      : r.name,
+                  amount: r.amount,
+                ),
+            ],
+          ),
         BalanceSection(
           icon: Icons.local_shipping_outlined,
           title: 'home.balance.supplier_payables'.tr(),

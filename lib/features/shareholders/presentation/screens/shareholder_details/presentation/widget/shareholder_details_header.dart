@@ -47,7 +47,7 @@ class ShareholderDetailsHeader extends StatelessWidget {
                     style: AppTextTheme.h3,
                   ),
                   Text(
-                    s.phoneNumber,
+                    AppFormat.phone(s.phoneNumber),
                     textDirection: TextDirection.ltr,
                     style: AppTextTheme.caption,
                   ),

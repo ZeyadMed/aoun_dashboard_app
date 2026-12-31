@@ -59,14 +59,18 @@ class DirectContractListener extends StatelessWidget {
                 ? 'direct_contract.updated_success'
                 : 'direct_contract.created_success')
             .tr();
-    AppSnack.success(
-      context,
-      invoiceNumber == null
-          ? base
-          : 'direct_contract.success_with_invoice'.tr(
-              namedArgs: {'message': base, 'number': invoiceNumber},
-            ),
-    );
+    if (state.metadata['changesIgnored'] == true) {
+      AppSnack.warning(context, 'direct_contract.already_saved'.tr());
+    } else {
+      AppSnack.success(
+        context,
+        invoiceNumber == null
+            ? base
+            : 'direct_contract.success_with_invoice'.tr(
+                namedArgs: {'message': base, 'number': invoiceNumber},
+              ),
+      );
+    }
 
     final details = state.metadata['details'];
     if (!isEdit && details is ContractDetails) {

@@ -152,7 +152,7 @@ class _PaymentFormViewState<B extends StateStreamable<S>,
     final hint = widget.hint;
 
     return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      padding: EdgeInsets.only(bottom: context.sheetBottomInset),
       child: Center(
         heightFactor: 1,
         child: ConstrainedBox(

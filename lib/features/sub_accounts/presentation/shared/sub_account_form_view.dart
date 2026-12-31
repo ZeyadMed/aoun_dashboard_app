@@ -95,7 +95,7 @@ class _SubAccountFormViewState extends State<SubAccountFormView> {
       },
       child: Padding(
         padding: EdgeInsets.only(
-          bottom: MediaQuery.viewInsetsOf(context).bottom,
+          bottom: context.sheetBottomInset,
         ),
         child: Center(
           heightFactor: 1,
@@ -138,8 +138,12 @@ class _SubAccountFormViewState extends State<SubAccountFormView> {
                             required: true,
                             keyboardType: TextInputType.phone,
                             inputFormatters: AppInputFormatters.phone(),
+                            helperText: 'common.phone_hint'.tr(),
                             prefixIcon: Icons.phone_outlined,
-                            validator: ClientFormValidators.phone,
+                            validator: (v) => ClientFormValidators.phone(
+                              v,
+                              original: widget.account?.phoneNumber,
+                            ),
                           ),
                           if (widget.canAssignOwner)
                             SubAccountOwnerField(

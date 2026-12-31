@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/extensions/extensions.dart';
+import '../../../../core/helpers/helpers.dart';
 import '../../../../core/service_locator/init/init.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_theme.dart';
@@ -53,7 +54,7 @@ class _PickerView extends StatelessWidget {
       height: context.screenHeight * 0.8,
       child: Padding(
         padding: EdgeInsets.only(
-          bottom: MediaQuery.viewInsetsOf(context).bottom,
+          bottom: context.sheetBottomInset,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -127,7 +128,7 @@ class _AccountOption extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      account.phoneNumber,
+                      AppFormat.phone(account.phoneNumber),
                       maxLines: 1,
                       textDirection: TextDirection.ltr,
                       style: AppTextTheme.caption,

@@ -9,10 +9,10 @@ import '../../../../../../../core/permissions/permissions.dart';
 import '../../../../../../../core/service_locator/init/init.dart';
 import '../../../../../models/statement_models.dart';
 import '../../../../shared/month_grouping.dart';
-import '../../../../shared/period_filter_chip.dart';
 import '../../../../shared/report_sliver.dart';
 import '../logic/company_statement_bloc.dart';
 import 'company_entry_tile.dart';
+import 'company_statement_filters.dart';
 import 'company_statement_header.dart';
 
 /// الـ Header، وفلتر الفترة، والحركات مجمّعة بالشهر.
@@ -61,15 +61,7 @@ class CompanyStatementBody extends StatelessWidget {
                       SliverToBoxAdapter(
                         child: Padding(
                           padding: EdgeInsets.symmetric(vertical: 12.h),
-                          child: Align(
-                            alignment: AlignmentDirectional.centerStart,
-                            child: PeriodFilterChip(
-                              period: bloc.filter,
-                              onChanged: (p) => bloc.add(
-                                ChangeReportFilterEvent<StatementPeriod>(p),
-                              ),
-                            ),
-                          ),
+                          child: CompanyStatementFilters(statement: statement),
                         ),
                       ),
                       ReportSliver(

@@ -102,7 +102,7 @@ class _Summary extends StatelessWidget {
                       background: AppColors.mainLight,
                     ),
                   Text(
-                    client.phoneNumber,
+                    AppFormat.phone(client.phoneNumber),
                     textDirection: TextDirection.ltr,
                     style: AppTextTheme.caption,
                   ),

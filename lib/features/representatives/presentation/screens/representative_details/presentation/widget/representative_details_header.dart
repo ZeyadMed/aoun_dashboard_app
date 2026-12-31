@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../../../core/extensions/extensions.dart';
+import '../../../../../../../core/helpers/helpers.dart';
 import '../../../../../../../core/permissions/permissions.dart';
 import '../../../../../../../core/service_locator/init/init.dart';
 import '../../../../../../../core/session/session_manager.dart';
@@ -81,7 +82,7 @@ class RepresentativeDetailsHeader extends StatelessWidget {
             ],
           ),
           SizedBox(height: 8.h),
-          _InfoLine(icon: Icons.phone_outlined, text: rep.phoneNumber),
+          _InfoLine(icon: Icons.phone_outlined, text: AppFormat.phone(rep.phoneNumber)),
           if (rep.email.isNotEmpty)
             _InfoLine(icon: Icons.email_outlined, text: rep.email),
           _Actions(representative: rep),

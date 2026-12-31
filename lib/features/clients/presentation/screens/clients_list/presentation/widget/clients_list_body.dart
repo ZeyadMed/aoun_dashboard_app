@@ -7,9 +7,8 @@ import 'package:go_router/go_router.dart';
 import '../../../../../../../core/bloc/paginated_bloc/exports.dart';
 import '../../../../../../../core/enum/status.dart';
 import '../../../../../../../core/extensions/extensions.dart';
-import '../../../../../../../core/helpers/helpers.dart';
 import '../../../../../../../core/router/app_router.dart';
-import '../../../../shared/client_contact_actions.dart';
+import '../../../../shared/reminder/client_reminder_sheet.dart';
 import '../../data/clients_list_model_request.dart';
 import '../logic/clients_list_bloc.dart';
 import 'client_card.dart';
@@ -85,21 +84,6 @@ class _ClientsList extends StatelessWidget {
     return false;
   }
 
-  void _remind(BuildContext context, ClientListItem client) async {
-    final ok = await AppLauncher.whatsapp(
-      client.phoneNumber,
-      message: ClientReminder.message(
-        name: client.fullName,
-        overdueCount: client.overdueInstallmentsCount,
-        overdueAmount: client.overdueInstallmentsAmount,
-        delayDays: client.maxDelayDays,
-      ),
-    );
-    if (!ok && context.mounted) {
-      AppSnack.error(context, 'common.app_not_installed'.tr());
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final showFooter = _hasMore ||
@@ -133,7 +117,9 @@ class _ClientsList extends StatelessWidget {
           return ClientCard(
             client: client,
             onTap: () => context.push(AppRouter.clientDetailsPath(client.id)),
-            onRemind: onlyOverdue ? () => _remind(context, client) : null,
+            onRemind: onlyOverdue
+                ? () => ClientReminderSheet.show(context, clientId: client.id)
+                : null,
             onUnavailable: () =>
                 AppSnack.error(context, 'common.app_not_installed'.tr()),
           );

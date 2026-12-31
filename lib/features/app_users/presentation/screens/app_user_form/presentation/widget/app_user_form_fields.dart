@@ -21,6 +21,7 @@ class AppUserFormFields extends StatelessWidget {
     super.key,
     required this.email,
     required this.phone,
+    this.originalPhone,
     required this.password,
     required this.role,
     required this.onRoleChanged,
@@ -29,6 +30,9 @@ class AppUserFormFields extends StatelessWidget {
 
   final TextEditingController email;
   final TextEditingController phone;
+
+  /// الرقم المحفوظ في التعديل.
+  final String? originalPhone;
   final TextEditingController password;
   final String? role;
   final ValueChanged<String?> onRoleChanged;
@@ -52,9 +56,13 @@ class AppUserFormFields extends StatelessWidget {
           label: 'representatives.phone',
           controller: phone,
           required: true,
-          validator: (v) => Validators.phoneNumberValidator(v?.trim()),
+          validator: (v) => Validators.phoneNumberValidator(
+            v?.trim(),
+            original: originalPhone,
+          ),
           keyboardType: TextInputType.phone,
           inputFormatters: AppInputFormatters.phone(),
+          helperText: 'common.phone_hint'.tr(),
           prefixIcon: Icons.phone_outlined,
         ),
         AccountPasswordField(controller: password, isEdit: isEdit),

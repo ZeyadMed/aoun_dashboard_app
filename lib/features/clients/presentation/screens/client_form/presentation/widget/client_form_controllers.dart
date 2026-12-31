@@ -21,6 +21,10 @@ class ClientFormControllers {
   final floor = TextEditingController();
   final department = TextEditingController();
 
+  /// الأرقام المحفوظة في التعديل — `null` في الإضافة.
+  String? originalPhone;
+  String? originalWhatsapp;
+
   List<TextEditingController> get _all => [
         fullName,
         phoneNumber,
@@ -40,6 +44,8 @@ class ClientFormControllers {
   /// بيملى الفورم بكل القيم الحالية — لازم في التعديل، لأن أي حقل
   /// اختياري مش متبعت بيتمسح على السيرفر.
   void fill(ClientDetails client) {
+    originalPhone = client.phoneNumber;
+    originalWhatsapp = client.whatsappNumber;
     fullName.text = client.fullName;
     phoneNumber.text = client.phoneNumber;
     address.text = client.address;

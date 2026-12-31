@@ -5,6 +5,8 @@ import '../../../../../../../core/enum/app_enums.dart';
 import '../../../../../../../core/helpers/helpers.dart';
 import '../../../../../models/contract_details_model.dart';
 import '../../../contract_form/data/contract_calculator.dart';
+import '../../../direct_supplier_invoice/data/direct_invoice_args.dart';
+import '../../../direct_supplier_invoice/presentation/widget/direct_invoice_controller.dart';
 import '../../data/direct_contract_math.dart';
 import '../../data/direct_contract_model_request.dart';
 
@@ -62,6 +64,9 @@ enum DirectField {
 /// الـ widgets بتقرا وتكتب هنا. أي تغيير بيعمل `notifyListeners`، والقسط
 /// التلقائي والملخص بيتحسبوا لايف. مفيش أي حفظ بين الخطوات — الإرسال
 /// مرة واحدة من "مراجعة".
+///
+/// في الإنشاء فاتورة المورد بتتكتب جوه خطوة "الأصناف" نفسها ([invoiceForm])
+/// والعقد بياخد منها الأصناف والمورد لايف — مفيش "اعتماد" منفصل.
 class DirectContractController extends ChangeNotifier {
   DirectContractController({
     required this.isAdmin,
@@ -78,6 +83,9 @@ class DirectContractController extends ChangeNotifier {
       _prefill(details);
     } else {
       this.clientId = clientId;
+      invoiceForm = DirectInvoiceController(
+        DirectInvoiceArgs(saleDate: dateOfSale),
+      )..addListener(_syncInvoice);
     }
   }
 
@@ -106,9 +114,6 @@ class DirectContractController extends ChangeNotifier {
   // ─── الـ wizard ──────────────────────────────────────────────
   int stepIndex = 0;
   int maxReached = 0;
-
-  /// شاشة الفاتورة اتفتحت تلقائي قبل كده؟ (مرة واحدة بس)
-  bool invoicePrompted = false;
 
   DirectContractStep get step => DirectContractStep.values[stepIndex];
   bool get isLastStep => stepIndex == DirectContractStep.values.length - 1;
@@ -140,6 +145,12 @@ class DirectContractController extends ChangeNotifier {
   DateTime firstInstallmentDate = ContractCalculator.addMonths(_today, 1);
   int? treasuryId;
   final notes = TextEditingController();
+
+  /// فورم الفاتورة جوه خطوة الأصناف — في الإنشاء بس، و`null` في التعديل.
+  DirectInvoiceController? invoiceForm;
+
+  /// آخر سعر كاش اتملى تلقائي من إجمالي الفاتورة.
+  String? _autoCashPrice;
 
   /// الفاتورة اللي هتتبعت مع العقد (`null` = مش هتتبعت).
   SupplierInvoiceDraft? invoiceDraft;
@@ -326,6 +337,10 @@ class DirectContractController extends ChangeNotifier {
 
   /// بيتأكد من [step]، ويرجّع رسالة الـ toast لو فيه مشكلة.
   String? checkStep(DirectContractStep step) {
+    final form = invoiceForm;
+    if (step == DirectContractStep.items && form != null) {
+      return form.confirmProblem()?.message;
+    }
     if (step == DirectContractStep.items && !hasNamedItem) {
       return 'direct_contract.msg.add_invoice_first'.tr();
     }
@@ -352,6 +367,11 @@ class DirectContractController extends ChangeNotifier {
   /// اللي فيها المشكلة والرسالة.
   ({DirectContractStep step, String message})? validateAll() {
     for (final step in DirectContractStep.values) {
+      if (step == DirectContractStep.items && invoiceForm != null) {
+        final problem = invoiceForm!.confirmProblem();
+        if (problem != null) return (step: step, message: problem.message);
+        continue;
+      }
       final invalid = firstInvalid(step);
       if (invalid == null) continue;
       _touched.addAll(DirectField.values.where((f) => f.step == step));
@@ -402,6 +422,9 @@ class DirectContractController extends ChangeNotifier {
   /// بيروح لـ [index] من غير validation (السابق / الضغط على الـ stepper).
   void goTo(int index) {
     if (index < 0 || index >= DirectContractStep.values.length) return;
+    if (index > stepIndex && step == DirectContractStep.items) {
+      _fillCashPrice();
+    }
     stepIndex = index;
     if (index > maxReached) maxReached = index;
     notifyListeners();
@@ -415,16 +438,33 @@ class DirectContractController extends ChangeNotifier {
     return null;
   }
 
-  /// أول مرة نوصل للأصناف في الإنشاء ومفيش أصناف → الفاتورة تتفتح تلقائي.
-  bool consumeInvoicePrompt() {
-    if (isEdit ||
-        invoicePrompted ||
-        step != DirectContractStep.items ||
-        hasNamedItem) {
-      return false;
-    }
-    invoicePrompted = true;
-    return true;
+  /// سعر الكاش بيبدأ بإجمالي الفاتورة، وبيتحدّث معاه لحد ما المستخدم يكتب
+  /// سعر تاني.
+  void _fillCashPrice() {
+    final form = invoiceForm;
+    if (form == null || form.grandTotal <= 0) return;
+    final untouched =
+        (cashPriceValue ?? 0) == 0 || cashPrice.text == _autoCashPrice;
+    if (!untouched) return;
+    cashPrice.text = _autoCashPrice = AppFormat.editable(form.grandTotal);
+  }
+
+  /// كل تعديل في فورم الفاتورة بيتنقل للعقد على طول. الفاتورة الناقصة
+  /// مبتتبعتش — [checkStep] بيمنع إنك تعدّي بيها.
+  void _syncInvoice() {
+    final form = invoiceForm!;
+    _update(() {
+      invoiceDraft = form.canConfirm ? form.toDraft() : null;
+      supplierId = form.supplierId;
+      items = [
+        for (final line in form.lines)
+          DirectContractItem(
+            productName: line.name.text.trim(),
+            purchasePrice: line.unitPriceValue ?? 0,
+            quantity: line.quantityValue ?? 0,
+          ),
+      ];
+    });
   }
 
   // ─── التعديلات ───────────────────────────────────────────────
@@ -449,8 +489,10 @@ class DirectContractController extends ChangeNotifier {
     _touched.add(DirectField.clientId);
   });
 
-  void setDateOfSale(DateTime value) =>
-      _update(() => dateOfSale = DateUtils.dateOnly(value));
+  void setDateOfSale(DateTime value) {
+    _update(() => dateOfSale = DateUtils.dateOnly(value));
+    invoiceForm?.followSaleDate(dateOfSale);
+  }
 
   void setRepresentative(int? value) {
     _update(() {
@@ -503,7 +545,7 @@ class DirectContractController extends ChangeNotifier {
     _update(() => items = [...items]..removeAt(index));
   }
 
-  // ─── فاتورة المورد ───────────────────────────────────────────
+  // ─── فاتورة المورد (التعديل) ─────────────────────────────────
 
   /// القيمة اللي شاشة الفاتورة بتفتح بيها.
   SupplierInvoiceDraft? get invoiceSeed {
@@ -511,7 +553,7 @@ class DirectContractController extends ChangeNotifier {
     if (draft != null) return draft;
 
     final linked = linkedInvoice;
-    if (!isEdit || linked == null) return null;
+    if (linked == null) return null;
     return SupplierInvoiceDraft(
       supplierId: linked.supplierId ?? supplierId ?? 0,
       invoiceDate: dateOfSale,
@@ -529,7 +571,7 @@ class DirectContractController extends ChangeNotifier {
     );
   }
 
-  /// الـ wizard استلم الفاتورة: الأصناف والمورد بيتبنوا منها.
+  /// الفاتورة المعدّلة رجعت من شاشتها: الأصناف والمورد بيتبنوا منها.
   void applyInvoiceDraft(SupplierInvoiceDraft draft) {
     _update(() {
       invoiceDraft = draft;
@@ -551,20 +593,15 @@ class DirectContractController extends ChangeNotifier {
     });
   }
 
-  /// "إزالة" (إنشاء): الأصناف والمورد بيتمسحوا. "تجاهل التعديل" (تعديل):
-  /// الفاتورة المربوطة بتفضل، والأصناف والمورد بيرجعوا زي ما كانوا في العقد.
+  /// "تجاهل التعديل": الفاتورة المربوطة بتفضل، والأصناف والمورد بيرجعوا زي
+  /// ما كانوا في العقد.
   void removeInvoiceDraft() {
+    final details = initial;
+    if (details == null) return;
     _update(() {
       invoiceDraft = null;
-      final details = initial;
-      if (details == null) {
-        items = const [DirectContractItem.empty];
-        supplierId = null;
-      } else {
-        items = _itemsOf(details);
-        supplierId =
-            details.supplierInvoice?.supplierId ?? details.supplier?.id;
-      }
+      items = _itemsOf(details);
+      supplierId = details.supplierInvoice?.supplierId ?? details.supplier?.id;
     });
   }
 
@@ -707,6 +744,7 @@ class DirectContractController extends ChangeNotifier {
 
   @override
   void dispose() {
+    invoiceForm?.dispose();
     for (final controller in _textControllers) {
       controller.dispose();
     }

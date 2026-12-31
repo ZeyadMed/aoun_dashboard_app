@@ -40,11 +40,14 @@ class AppSubmitButton extends StatelessWidget {
                   SizedBox(width: 8.w),
                 ],
                 Flexible(
-                  child: Text(
-                    label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTextTheme.button,
+                  // بيصغر لو طويل بدل ما "حفظ..." تتقص.
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      label,
+                      maxLines: 1,
+                      style: AppTextTheme.button,
+                    ),
                   ),
                 ),
               ],

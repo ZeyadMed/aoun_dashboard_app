@@ -275,6 +275,11 @@ class BalanceProfit extends Equatable {
   final double representativeCommission;
   final double totalProfit;
 
+  /// الربح الباقي في العقود لسه متحصّلش — للعرض بس، مش داخل في المعادلة.
+  /// `null` لو السيرفر مش بيرجّعه.
+  final double? remainingProfit;
+  final List<RepresentativeRemainingProfit> remainingByRepresentative;
+
   const BalanceProfit({
     this.grossContractsProfit = 0,
     this.revenues = 0,
@@ -282,6 +287,8 @@ class BalanceProfit extends Equatable {
     this.distributedProfit = 0,
     this.representativeCommission = 0,
     this.totalProfit = 0,
+    this.remainingProfit,
+    this.remainingByRepresentative = const [],
   });
 
   factory BalanceProfit.fromJson(Map<String, dynamic> json) => BalanceProfit(
@@ -292,6 +299,18 @@ class BalanceProfit extends Equatable {
         representativeCommission:
             JsonNum.toDouble(json['representativeCommission']),
         totalProfit: JsonNum.toDouble(json['totalProfit']),
+        remainingProfit: json['remainingProfit'] == null
+            ? null
+            : JsonNum.toDouble(json['remainingProfit']),
+        remainingByRepresentative: [
+          for (final item in json['remainingProfitByRepresentative'] is List
+              ? json['remainingProfitByRepresentative'] as List
+              : const [])
+            if (item is Map)
+              RepresentativeRemainingProfit.fromJson(
+                Map<String, dynamic>.from(item),
+              ),
+        ],
       );
 
   @override
@@ -302,7 +321,34 @@ class BalanceProfit extends Equatable {
         distributedProfit,
         representativeCommission,
         totalProfit,
+        remainingProfit,
+        remainingByRepresentative,
       ];
+}
+
+/// الربح الباقي في عقود مندوب واحد (0 = الإدارة).
+class RepresentativeRemainingProfit extends Equatable {
+  final int id;
+  final String name;
+  final double amount;
+
+  const RepresentativeRemainingProfit({
+    required this.id,
+    required this.name,
+    this.amount = 0,
+  });
+
+  factory RepresentativeRemainingProfit.fromJson(Map<String, dynamic> json) =>
+      RepresentativeRemainingProfit(
+        id: JsonNum.toInt(json['representativeId']),
+        name: json['representativeName']?.toString() ?? '',
+        amount: JsonNum.toDouble(json['remainingProfit']),
+      );
+
+  bool get isManagement => id == 0;
+
+  @override
+  List<Object?> get props => [id, name, amount];
 }
 
 class BalanceSupplier extends Equatable {

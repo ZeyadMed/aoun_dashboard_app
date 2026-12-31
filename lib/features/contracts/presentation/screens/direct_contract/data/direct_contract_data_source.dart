@@ -10,15 +10,20 @@ import 'direct_contract_model_request.dart';
 /// المورد بتتبعت جوه body العقد في نفس الطلب.
 abstract interface class DirectContractDataSource {
   /// `POST dashboard/contracts/direct`.
+  ///
+  /// [idempotencyKey]: إعادة الإرسال بنفس المفتاح بترجّع نفس العقد
+  /// (`replayed`) من غير حفظ جديد، والطلب الفاشل مش بيستهلكه.
   Future<Either<Failure, DirectContractSaveResult>> create(
-    DirectContractRequest request,
-  );
+    DirectContractRequest request, {
+    required String idempotencyKey,
+  });
 
   /// `PUT dashboard/contracts/direct/{id}`.
   Future<Either<Failure, DirectContractSaveResult>> update(
     int id,
-    DirectContractRequest request,
-  );
+    DirectContractRequest request, {
+    required String idempotencyKey,
+  });
 
   /// كل العملاء (`includeCashOnly=true` عشان عملاء الكاش يظهروا) — بيلف
   /// على كل الصفحات.
@@ -35,27 +40,32 @@ class DirectContractDataSourceImpl implements DirectContractDataSource {
 
   static const int _pageSize = 200;
   static const int _maxPages = 50;
+  static const String _idempotencyHeader = 'Idempotency-Key';
 
   @override
   Future<Either<Failure, DirectContractSaveResult>> create(
-    DirectContractRequest request,
-  ) => genericDataSource.sendRaw<DirectContractSaveResult>(
+    DirectContractRequest request, {
+    required String idempotencyKey,
+  }) => genericDataSource.sendRaw<DirectContractSaveResult>(
     method: HttpMethod.post,
     endpoint: Endpoints.directContracts,
     data: request.toJson(),
-    parse: (body) => DirectContractSaveResult.fromJson(_unwrap(body)),
+    headers: {_idempotencyHeader: idempotencyKey},
+    parse: _parseSaved,
   );
 
   @override
   Future<Either<Failure, DirectContractSaveResult>> update(
     int id,
-    DirectContractRequest request,
-  ) async {
+    DirectContractRequest request, {
+    required String idempotencyKey,
+  }) async {
     final result = await genericDataSource.sendRaw<DirectContractSaveResult>(
       method: HttpMethod.put,
       endpoint: Endpoints.directContract(id),
       data: request.toJson(),
-      parse: (body) => DirectContractSaveResult.fromJson(_unwrap(body)),
+      headers: {_idempotencyHeader: idempotencyKey},
+      parse: _parseSaved,
     );
     // رقم العقد معروف في التعديل حتى لو الرد مرجّعهوش.
     return result.fold(
@@ -122,6 +132,15 @@ class DirectContractDataSourceImpl implements DirectContractDataSource {
         endpoint: Endpoints.representative(id),
         parse: (body) => AppJson.toNum(_unwrap(body)['profitRatePercent']),
       );
+
+  /// `replayed` ممكن تبقى جوه العقد أو جنبه في الـ root.
+  static DirectContractSaveResult _parseSaved(Map<String, dynamic> body) {
+    final data = _unwrap(body);
+    return DirectContractSaveResult.fromJson({
+      ...data,
+      'replayed': data['replayed'] ?? body['replayed'],
+    });
+  }
 
   /// الرد ممكن يبقى في الـ root أو جوه `data`.
   static Map<String, dynamic> _unwrap(Map<String, dynamic> body) {

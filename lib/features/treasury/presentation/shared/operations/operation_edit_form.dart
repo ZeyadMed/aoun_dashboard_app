@@ -89,7 +89,7 @@ class _OperationEditFormState extends State<OperationEditForm> {
 
     return Padding(
       // الشيت بتطلع فوق الكيبورد.
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      padding: EdgeInsets.only(bottom: context.sheetBottomInset),
       child: Center(
         heightFactor: 1,
         child: ConstrainedBox(

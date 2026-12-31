@@ -439,27 +439,32 @@ class GenericDataSource {
     required String endpoint,
     Map<String, dynamic>? data,
     Map<String, dynamic>? queryParameters,
+    Map<String, dynamic>? headers,
     required T Function(Map<String, dynamic> body) parse,
   }) async {
     final result = switch (method) {
       HttpMethod.get => _apiConsumer.get(
           endpoint,
           queryParameters: queryParameters,
+          headers: headers,
         ),
       HttpMethod.post => _apiConsumer.post(
           endpoint,
           data: data,
           queryParameters: queryParameters,
+          headers: headers,
         ),
       HttpMethod.put => _apiConsumer.put(
           endpoint,
           data: data,
           queryParameters: queryParameters,
+          headers: headers,
         ),
       HttpMethod.delete => _apiConsumer.delete(
           endpoint,
           data: data,
           queryParameters: queryParameters,
+          headers: headers,
         ),
     };
 

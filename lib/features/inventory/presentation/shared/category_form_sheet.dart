@@ -103,7 +103,7 @@ class _CategoryFormViewState extends State<_CategoryFormView> {
       listener: _onState,
       child: Padding(
         padding: EdgeInsets.only(
-          bottom: MediaQuery.viewInsetsOf(context).bottom,
+          bottom: context.sheetBottomInset,
         ),
         child: Center(
           heightFactor: 1,

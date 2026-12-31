@@ -143,7 +143,7 @@ class StatementContractCard extends StatelessWidget {
   }
 }
 
-/// المدفوع من قيمة البيع، والربح (أحمر لو سالب).
+/// المدفوع من قيمة البيع، والربح (أحمر لو سالب)، والربح الباقي.
 class _PaidProgress extends StatelessWidget {
   const _PaidProgress({required this.contract});
 
@@ -185,6 +185,23 @@ class _PaidProgress extends StatelessWidget {
             ),
           ],
         ),
+        if (!c.isCancelled) ...[
+          SizedBox(height: 4.h),
+          Text(
+            'representatives.remaining_profit_value'.tr(
+              namedArgs: {
+                'remaining': AppFormat.money(c.remainingProfit),
+                'collected': AppFormat.number(c.collectedProfit),
+              },
+            ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppTextTheme.caption.copyWith(
+              color: signedColor(c.remainingProfit, positive: AppColors.orange),
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
         SizedBox(height: 6.h),
         ClipRRect(
           borderRadius: BorderRadius.circular(4.r),

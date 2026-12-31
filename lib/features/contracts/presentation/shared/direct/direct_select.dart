@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../../core/extensions/extensions.dart';
 import '../../../../../core/theme/app_colors.dart';
 import '../../../../../core/theme/app_text_theme.dart';
 import '../../../../../core/widgets/widgets.dart';
@@ -169,7 +170,7 @@ class _SheetViewState extends State<_SheetView> {
 
     return Padding(
       padding: EdgeInsets.only(
-        bottom: MediaQuery.of(context).viewInsets.bottom,
+        bottom: context.sheetBottomInset,
       ),
       child: ConstrainedBox(
         constraints: BoxConstraints(

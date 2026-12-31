@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../../../../core/extensions/extensions.dart';
 import '../../../../../../../core/enum/status.dart';
 import '../../../../../../../core/helpers/helpers.dart';
 import '../../../../../../../core/service_locator/init/init.dart';
@@ -79,7 +80,7 @@ class _ClientPickerViewState extends State<_ClientPickerView> {
     final bloc = context.read<ClientPickerBloc>();
 
     return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      padding: EdgeInsets.only(bottom: context.sheetBottomInset),
       // ارتفاع ثابت عشان الـ sheet متتنططش مع كل نتيجة بحث.
       child: FractionallySizedBox(
         heightFactor: 0.85,

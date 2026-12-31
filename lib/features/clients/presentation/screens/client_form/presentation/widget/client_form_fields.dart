@@ -45,9 +45,11 @@ class ClientFormFields extends StatelessWidget {
               label: 'clients.phone',
               controller: c.phoneNumber,
               required: true,
-              validator: ClientFormValidators.phone,
+              validator: (v) =>
+                  ClientFormValidators.phone(v, original: c.originalPhone),
               keyboardType: TextInputType.phone,
               inputFormatters: AppInputFormatters.phone(),
+              helperText: 'common.phone_hint'.tr(),
               prefixIcon: Icons.phone_outlined,
             ),
             if (!isEdit) _PasswordField(controller: c.password),
@@ -69,9 +71,13 @@ class ClientFormFields extends StatelessWidget {
             AppFormField(
               label: 'clients.whatsapp_number',
               controller: c.whatsappNumber,
-              validator: ClientFormValidators.optionalPhone,
+              validator: (v) => ClientFormValidators.optionalPhone(
+                v,
+                original: c.originalWhatsapp,
+              ),
               keyboardType: TextInputType.phone,
               inputFormatters: AppInputFormatters.phone(),
+              helperText: 'common.phone_hint'.tr(),
               prefixIcon: Icons.chat_outlined,
             ),
             AppFormField(

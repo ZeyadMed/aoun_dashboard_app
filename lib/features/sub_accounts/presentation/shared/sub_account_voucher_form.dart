@@ -171,7 +171,7 @@ class _SubAccountVoucherFormState extends State<SubAccountVoucherForm> {
       },
       child: Padding(
         padding: EdgeInsets.only(
-          bottom: MediaQuery.viewInsetsOf(context).bottom,
+          bottom: context.sheetBottomInset,
         ),
         child: Center(
           heightFactor: 1,

@@ -350,6 +350,15 @@ class CompanyStatementEntry extends Equatable {
 
   num get signedAmount => isIncoming ? amount : -amount;
 
+  CompanyEntryKind get kind => switch (referenceType) {
+    TreasuryReferenceType.profitDistribution ||
+    TreasuryReferenceType.companyProfitShare ||
+    TreasuryReferenceType.profitAccrual ||
+    TreasuryReferenceType.shareholderProfitCapitalization =>
+      CompanyEntryKind.profit,
+    _ => isIncoming ? CompanyEntryKind.deposit : CompanyEntryKind.withdrawal,
+  };
+
   /// التسوية بتفتح تفاصيلها.
   int? get settlementId =>
       referenceType == TreasuryReferenceType.profitDistribution
@@ -378,6 +387,46 @@ class CompanyStatementEntry extends Equatable {
   ];
 }
 
+/// تصنيف حركات كشف الشركة في الفلتر. حركات الأرباح (نصيب الشركة، التسويات،
+/// الرسملة) لوحدها، وأي حركة تانية إيداع أو سحب حسب اتجاهها.
+enum CompanyEntryKind {
+  deposit('Deposit', 'shareholders.company_kind.deposit'),
+  withdrawal('Withdrawal', 'shareholders.company_kind.withdrawal'),
+  profit('Profit', 'shareholders.company_kind.profit');
+
+  const CompanyEntryKind(this.apiValue, this._key);
+
+  final String apiValue;
+  final String _key;
+
+  String get label => _key.tr();
+}
+
+/// فلتر كشف الشركة. [kind] = `null` → كل الحركات.
+class CompanyStatementFilter extends Equatable {
+  final StatementPeriod period;
+  final CompanyEntryKind? kind;
+
+  const CompanyStatementFilter({
+    this.period = const StatementPeriod(),
+    this.kind,
+  });
+
+  Map<String, dynamic> toQuery() => {
+    ...period.toQuery(),
+    'transactionType': ?kind?.apiValue,
+  };
+
+  CompanyStatementFilter withPeriod(StatementPeriod period) =>
+      CompanyStatementFilter(period: period, kind: kind);
+
+  CompanyStatementFilter withKind(CompanyEntryKind? kind) =>
+      CompanyStatementFilter(period: period, kind: kind);
+
+  @override
+  List<Object?> get props => [period, kind];
+}
+
 /// `GET company-profit-statement`.
 class CompanyStatement extends Equatable {
   /// ربح الشركة المعلّق — لسه مدخلش في الرصيد.
@@ -389,6 +438,11 @@ class CompanyStatement extends Equatable {
 
   /// المفروض يبقى 0 — لو لأ بيظهر تحذير صغير.
   final num unexplainedDifference;
+
+  /// إجمالي كل نوع في الفترة كلها — مش بيتأثروا بفلتر النوع.
+  final num totalDeposits;
+  final num totalWithdrawals;
+  final num totalProfit;
   final PaginatedResponse<CompanyStatementEntry> entries;
 
   const CompanyStatement({
@@ -398,6 +452,9 @@ class CompanyStatement extends Equatable {
     this.netBalance = 0,
     this.currentBalance = 0,
     this.unexplainedDifference = 0,
+    this.totalDeposits = 0,
+    this.totalWithdrawals = 0,
+    this.totalProfit = 0,
     this.entries = const PaginatedResponse(),
   });
 
@@ -410,11 +467,20 @@ class CompanyStatement extends Equatable {
         currentBalance: AppJson.toNum(json['currentBalance']) ?? 0,
         unexplainedDifference:
             AppJson.toNum(json['unexplainedDifference']) ?? 0,
+        totalDeposits: AppJson.toNum(json['totalDeposits']) ?? 0,
+        totalWithdrawals: AppJson.toNum(json['totalWithdrawals']) ?? 0,
+        totalProfit: AppJson.toNum(json['totalProfit']) ?? 0,
         entries: PaginatedResponse<CompanyStatementEntry>.fromJson(
           json['entries'],
           CompanyStatementEntry.fromJson,
         ),
       );
+
+  num totalOf(CompanyEntryKind kind) => switch (kind) {
+    CompanyEntryKind.deposit => totalDeposits,
+    CompanyEntryKind.withdrawal => totalWithdrawals,
+    CompanyEntryKind.profit => totalProfit,
+  };
 
   CompanyStatement copyWith({
     PaginatedResponse<CompanyStatementEntry>? entries,
@@ -425,6 +491,9 @@ class CompanyStatement extends Equatable {
     netBalance: netBalance,
     currentBalance: currentBalance,
     unexplainedDifference: unexplainedDifference,
+    totalDeposits: totalDeposits,
+    totalWithdrawals: totalWithdrawals,
+    totalProfit: totalProfit,
     entries: entries ?? this.entries,
   );
 
@@ -436,6 +505,9 @@ class CompanyStatement extends Equatable {
     netBalance,
     currentBalance,
     unexplainedDifference,
+    totalDeposits,
+    totalWithdrawals,
+    totalProfit,
     entries,
   ];
 }

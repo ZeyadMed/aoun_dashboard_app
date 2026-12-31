@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import '../../../../../../../core/permissions/permissions.dart';
 import '../../../../../../../core/service_locator/init/init.dart';
 import '../../../../../../../core/theme/app_colors.dart';
-import '../../../../../../../core/theme/text_styles.dart';
+import '../../../../../../../core/widgets/widgets.dart';
 import '../../../../../models/client_details_model.dart';
 import 'client_details_menu.dart';
 
@@ -23,15 +23,13 @@ class ClientDetailsAppBar extends StatelessWidget {
 
     return SliverAppBar(
       pinned: true,
+      systemOverlayStyle: AppBarTitle.overlayStyle(context),
       centerTitle: true,
       backgroundColor: AppColors.bgPrimary,
       surfaceTintColor: Colors.transparent,
       scrolledUnderElevation: 0,
       foregroundColor: AppColors.textPrimary,
-      title: Text(
-        'clients.details_title'.tr(),
-        style: TextStyles.darkBold20,
-      ),
+      title: AppBarTitle('clients.details_title'.tr()),
       actions: [
         if (client != null && canManage) ClientDetailsMenu(client: client!),
       ],

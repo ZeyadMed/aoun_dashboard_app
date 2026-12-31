@@ -123,7 +123,7 @@ class _LookupPickerViewState extends State<_LookupPickerView> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      padding: EdgeInsets.only(bottom: context.sheetBottomInset),
       child: ConstrainedBox(
         constraints: BoxConstraints(maxHeight: context.screenHeight * 0.75),
         child: BlocBuilder<ContractLookupsBloc, ContractLookupsState>(

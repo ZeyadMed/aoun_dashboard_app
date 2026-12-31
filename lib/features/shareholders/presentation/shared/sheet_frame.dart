@@ -32,7 +32,7 @@ class SheetFrame extends StatelessWidget {
     );
 
     return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      padding: EdgeInsets.only(bottom: context.sheetBottomInset),
       child: Center(
         heightFactor: 1,
         child: ConstrainedBox(

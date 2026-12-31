@@ -37,7 +37,7 @@ abstract interface class ShareholderProfitsDataSource {
 
   Future<Either<Failure, CompanyStatement>> getCompanyStatement({
     required PageParams page,
-    StatementPeriod period = const StatementPeriod(),
+    CompanyStatementFilter filter = const CompanyStatementFilter(),
   });
 
   /// فلوس حقيقية بتتحرك في الخزنة، و`treasuryId` مطلوب.
@@ -127,11 +127,11 @@ class ShareholderProfitsDataSourceImpl implements ShareholderProfitsDataSource {
   @override
   Future<Either<Failure, CompanyStatement>> getCompanyStatement({
     required PageParams page,
-    StatementPeriod period = const StatementPeriod(),
+    CompanyStatementFilter filter = const CompanyStatementFilter(),
   }) => genericDataSource.sendRaw<CompanyStatement>(
     method: HttpMethod.get,
     endpoint: Endpoints.companyProfitStatement,
-    queryParameters: {...page.toJson(), ...period.toQuery()},
+    queryParameters: {...page.toJson(), ...filter.toQuery()},
     parse: (body) => CompanyStatement.fromJson(TreasuryResponse.object(body)),
   );
 

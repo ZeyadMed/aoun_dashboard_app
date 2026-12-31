@@ -179,7 +179,7 @@ class _Header extends StatelessWidget {
                   SizedBox(width: 4.w),
                   Flexible(
                     child: Text(
-                      client.phoneNumber,
+                      AppFormat.phone(client.phoneNumber),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       // الأرقام بتتقري من الشمال لليمين حتى في الواجهة العربية.

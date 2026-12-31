@@ -83,7 +83,7 @@ class _WarehouseFormViewState extends State<WarehouseFormView> {
       },
       child: Padding(
         padding: EdgeInsets.only(
-          bottom: MediaQuery.viewInsetsOf(context).bottom,
+          bottom: context.sheetBottomInset,
         ),
         child: Center(
           heightFactor: 1,

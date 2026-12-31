@@ -70,7 +70,7 @@ class _PickerViewState extends State<_PickerView> {
       constraints: BoxConstraints(maxHeight: context.screenHeight * 0.75),
       child: Padding(
         padding: EdgeInsets.only(
-          bottom: MediaQuery.viewInsetsOf(context).bottom,
+          bottom: context.sheetBottomInset,
         ),
         child: BlocBuilder<CategoriesBloc, CategoriesState>(
           builder: (context, state) {

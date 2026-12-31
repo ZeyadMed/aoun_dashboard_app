@@ -4,15 +4,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../../../../core/enum/app_enums.dart';
 import '../../../../../../../core/enum/status.dart';
 import '../../../../../../../core/extensions/extensions.dart';
 import '../../../../../../../core/permissions/permissions.dart';
 import '../../../../../../../core/router/app_router.dart';
 import '../../../../../../../core/service_locator/init/init.dart';
 import '../../../../../../../core/theme/app_colors.dart';
+import '../../../../shared/reminder/client_reminder_sheet.dart';
 import '../logic/client_contracts_bloc.dart';
 import 'client_contract_card.dart';
+import 'client_remind_all_button.dart';
 import 'client_representative_filter.dart';
 import '../../../../../../../core/widgets/widgets.dart';
 
@@ -41,6 +42,7 @@ class ClientContractsTab extends StatelessWidget {
                 child: const ClientRepresentativeFilter(),
               ),
             ),
+          SliverToBoxAdapter(child: ClientRemindAllButton(clientId: clientId)),
           BlocBuilder<ClientContractsBloc, ClientContractsState>(
             builder: (context, state) {
               final bloc = context.read<ClientContractsBloc>();
@@ -95,9 +97,8 @@ class ClientContractsTab extends StatelessWidget {
                   }
 
                   final contract = contracts[index];
-                  final canCollect = permissions.canManageContracts &&
-                      contract.status == ContractStatus.active &&
-                      contract.remainingAmount > 0;
+                  final canCollect =
+                      permissions.canManageContracts && contract.isDue;
                   return ClientContractCard(
                     contract: contract,
                     showPurchasePrice: permissions.canViewPurchasePrice,
@@ -107,6 +108,13 @@ class ClientContractsTab extends StatelessWidget {
                     onCollect: canCollect
                         ? () => context.push(
                               AppRouter.contractCollectPath(contract.id),
+                            )
+                        : null,
+                    onRemind: contract.isDue
+                        ? () => ClientReminderSheet.show(
+                              context,
+                              clientId: clientId,
+                              contractId: contract.id,
                             )
                         : null,
                   );

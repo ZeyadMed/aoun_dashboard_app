@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../../../../core/theme/app_colors.dart';
-import '../../../../../../../core/theme/text_styles.dart';
+import '../../../../../../../core/widgets/widgets.dart';
 import '../../../../../models/contract_details_model.dart';
 import 'contract_details_menu.dart';
 
@@ -19,15 +19,13 @@ class ContractDetailsAppBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return SliverAppBar(
       pinned: true,
+      systemOverlayStyle: AppBarTitle.overlayStyle(context),
       centerTitle: true,
       backgroundColor: AppColors.bgPrimary,
       surfaceTintColor: Colors.transparent,
       scrolledUnderElevation: 0,
       foregroundColor: AppColors.textPrimary,
-      title: Text(
-        'contracts.details_title'.tr(),
-        style: TextStyles.darkBold20,
-      ),
+      title: AppBarTitle('contracts.details_title'.tr()),
       actions: [
         if (details != null) ContractDetailsMenu(details: details!),
       ],

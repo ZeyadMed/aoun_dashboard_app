@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../../../../core/helpers/helpers.dart';
 import '../../../../../../../core/theme/app_colors.dart';
 import '../../../../../../../core/theme/app_text_theme.dart';
 import '../../../../../../../core/widgets/widgets.dart';
@@ -51,7 +52,7 @@ class SubAccountStatementHeader extends StatelessWidget {
                           style: AppTextTheme.h4,
                         ),
                         Text(
-                          account.phoneNumber,
+                          AppFormat.phone(account.phoneNumber),
                           maxLines: 1,
                           textDirection: TextDirection.ltr,
                           style: AppTextTheme.caption,

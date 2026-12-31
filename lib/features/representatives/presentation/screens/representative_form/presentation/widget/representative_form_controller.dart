@@ -12,6 +12,7 @@ class RepresentativeFormController extends ChangeNotifier {
         email = TextEditingController(text: initial?.email ?? ''),
         password = TextEditingController(),
         phoneNumber = TextEditingController(text: initial?.phoneNumber ?? ''),
+        originalPhone = initial?.phoneNumber,
         _permissions =
             initial?.permissions ?? RepresentativePermission.salesAndCollection,
         _status = deactivate
@@ -24,6 +25,9 @@ class RepresentativeFormController extends ChangeNotifier {
   final TextEditingController email;
   final TextEditingController password;
   final TextEditingController phoneNumber;
+
+  /// الرقم المحفوظ في التعديل.
+  final String? originalPhone;
 
   RepresentativePermission _permissions;
   RepresentativeStatus _status;

@@ -22,6 +22,9 @@ class TreasuryOperation extends Equatable {
   final num balanceAfter;
   final int treasuryId;
   final String treasuryName;
+
+  /// `unknown` لو السيرفر مش بيرجّعه.
+  final TreasuryType treasuryType;
   final TreasuryReferenceType referenceType;
 
   /// معناه بيتغير حسب [referenceType] — شوف [TreasuryReferenceType].
@@ -51,6 +54,7 @@ class TreasuryOperation extends Equatable {
     this.balanceAfter = 0,
     this.treasuryId = 0,
     this.treasuryName = '',
+    this.treasuryType = TreasuryType.unknown,
     this.referenceType = TreasuryReferenceType.unknown,
     this.referenceId,
     this.partyType = TreasuryPartyType.unknown,
@@ -77,6 +81,7 @@ class TreasuryOperation extends Equatable {
       balanceAfter: AppJson.toNum(json['balanceAfter']) ?? 0,
       treasuryId: AppJson.toInt(json['treasuryId']) ?? 0,
       treasuryName: AppJson.string(json['treasuryName']) ?? '',
+      treasuryType: TreasuryType.fromApi(json['treasuryType']),
       referenceType: TreasuryReferenceType.fromApi(json['referenceType']),
       referenceId: AppJson.toInt(json['referenceId']),
       partyType: TreasuryPartyType.fromApi(json['partyType']),
@@ -111,6 +116,7 @@ class TreasuryOperation extends Equatable {
     balanceAfter,
     treasuryId,
     treasuryName,
+    treasuryType,
     referenceType,
     referenceId,
     partyType,

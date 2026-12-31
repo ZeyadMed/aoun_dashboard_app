@@ -131,7 +131,7 @@ class _ClientTile extends StatelessWidget {
                     ),
                     if (client.phoneNumber.isNotEmpty)
                       Text(
-                        client.phoneNumber,
+                        AppFormat.phone(client.phoneNumber),
                         maxLines: 1,
                         textDirection: TextDirection.ltr,
                         style: AppTextTheme.caption,

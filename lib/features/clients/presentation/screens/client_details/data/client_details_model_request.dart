@@ -205,6 +205,9 @@ class ClientContract extends Equatable {
   final num totalPaid;
   final num remainingAmount;
 
+  /// المتأخر في العقد — `null` لو السيرفر مش بيرجّعه في الليستة.
+  final num? overdueAmount;
+
   const ClientContract({
     required this.id,
     this.isDirectContract = false,
@@ -229,6 +232,7 @@ class ClientContract extends Equatable {
     this.totalContractAmount = 0,
     this.totalPaid = 0,
     this.remainingAmount = 0,
+    this.overdueAmount,
   });
 
   factory ClientContract.fromJson(Map<String, dynamic> json) {
@@ -263,8 +267,12 @@ class ClientContract extends Equatable {
       totalContractAmount: _toNum(json['totalContractAmount']) ?? 0,
       totalPaid: _toNum(json['totalPaid']) ?? 0,
       remainingAmount: _toNum(json['remainingAmount']) ?? 0,
+      overdueAmount: _toNum(json['overdueAmount']),
     );
   }
+
+  /// نشط وعليه باقي — بيتحصّل ويتبعت عليه تذكير.
+  bool get isDue => status == ContractStatus.active && remainingAmount > 0;
 
   /// أسماء المنتجات مفصولة بـ "، "، و`null` لو العقد ملهوش منتجات باسم.
   String? get productNames {
@@ -306,6 +314,7 @@ class ClientContract extends Equatable {
         totalContractAmount,
         totalPaid,
         remainingAmount,
+        overdueAmount,
       ];
 }
 

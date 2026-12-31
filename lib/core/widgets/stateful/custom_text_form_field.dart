@@ -67,6 +67,8 @@ class CustomTextFormField extends StatelessWidget {
     this.onFieldSubmitted,
   });
 
+  bool get _isPhone => keyboardType == TextInputType.phone;
+
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
@@ -85,6 +87,9 @@ class CustomTextFormField extends StatelessWidget {
         minLines: minLines,
         obscureText: obscureText,
         keyboardType: keyboardType,
+        // "+" كود الدولة لازم يبان قبل الرقم، والـ RTL بينقلها لآخره.
+        textDirection: _isPhone ? TextDirection.ltr : null,
+        textAlign: _isPhone ? TextAlign.right : TextAlign.start,
         maxLength: maxLength,
         inputFormatters: inputFormatters,
         onFieldSubmitted: onFieldSubmitted,

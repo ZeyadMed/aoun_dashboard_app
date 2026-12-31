@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:uuid/uuid.dart';
 
 import '../../../../../../../core/bloc/paginated_bloc/exports.dart';
 import '../../../../../../../core/enum/status.dart';
@@ -24,6 +25,10 @@ typedef DirectContractState = BaseState<DirectContractSaveResult>;
 /// - النجاح: بيبلّغ العقود والموردين والخزن، ويمسح كاش الـ lookups. في
 ///   الإنشاء بيجيب تفاصيل العقد (`metadata['details']`) عشان الطباعة/
 ///   المشاركة تتفتح على طول.
+/// - إعادة المحاولة بنفس [_createKey]: لو المحاولة الأولى اتحفظت والرد بس
+///   اللي ضاع (النت قطع)، السيرفر بيرجّع نفس العقد بدل ما يعمل عقد تاني.
+///   ولو المستخدم كان غيّر حاجة بين المحاولتين، `metadata['changesIgnored']`
+///   بتبقى `true` لأن التغيير ده ماتحفظش.
 /// - الفشل: `errorMessage` = رسالة السيرفر مترجمة لعربي.
 class DirectContractBloc
     extends Bloc<SubmitDirectContractEvent, DirectContractState> {
@@ -33,6 +38,12 @@ class DirectContractBloc
   final ContractsChangeNotifier _contracts;
   final SupplierChangeNotifier _suppliers;
   final TreasuryChangeNotifier _treasuries;
+
+  /// مفتاح واحد لكل محاولات إنشاء العقد من نفس الشاشة.
+  final String _createKey = const Uuid().v4();
+
+  /// اللي اتبعت قبل كده من الشاشة دي ومارجعش بنجاح.
+  final List<DirectContractRequest> _attempts = [];
 
   DirectContractBloc(
     this._dataSource,
@@ -54,9 +65,15 @@ class DirectContractBloc
     emit(state.copyWith(status: Status.loading, metadata: const {}));
 
     final id = event.contractId;
+    // التعديل بياخد مفتاح جديد كل مرة: إعادته آمنة (نفس العقد)، ومفتاح قديم
+    // كان هيتجاهل أي تغيير اتعمل بعد المحاولة الأولى.
     final result = id == null
-        ? await _dataSource.create(event.request)
-        : await _dataSource.update(id, event.request);
+        ? await _dataSource.create(event.request, idempotencyKey: _createKey)
+        : await _dataSource.update(
+            id,
+            event.request,
+            idempotencyKey: const Uuid().v4(),
+          );
 
     final saved = result.fold((failure) {
       final fallback = event.isEdit
@@ -74,7 +91,12 @@ class DirectContractBloc
       );
       return null;
     }, (saved) => saved);
-    if (saved == null) return;
+    if (saved == null) {
+      _attempts.add(event.request);
+      return;
+    }
+    final changesIgnored =
+        saved.replayed && _attempts.any((r) => r != event.request);
 
     _lookups.clearCache();
     _contracts.notify(
@@ -96,7 +118,11 @@ class DirectContractBloc
       state.copyWith(
         status: Status.success,
         data: saved,
-        metadata: {'isEdit': event.isEdit, 'details': ?details},
+        metadata: {
+          'isEdit': event.isEdit,
+          'changesIgnored': changesIgnored,
+          'details': ?details,
+        },
       ),
     );
   }

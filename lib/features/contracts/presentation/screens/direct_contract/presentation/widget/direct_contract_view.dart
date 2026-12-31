@@ -83,26 +83,16 @@ class _DirectContractViewState extends State<DirectContractView> {
     final message = _controller.next();
     if (message != null) {
       AppSnack.error(context, message);
-      return;
     }
-    _maybeOpenInvoice();
   }
 
   void _goTo(int index) {
     if (_submitting || index > _controller.maxReached) return;
     FocusScope.of(context).unfocus();
     _controller.goTo(index);
-    _maybeOpenInvoice();
   }
 
-  /// أول مرة نوصل للأصناف في الإنشاء ومفيش أصناف → الفاتورة تلقائي.
-  void _maybeOpenInvoice() {
-    if (!_controller.consumeInvoicePrompt()) return;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) unawaited(_openInvoice());
-    });
-  }
-
+  /// التعديل بس — في الإنشاء الفاتورة جوه خطوة الأصناف نفسها.
   Future<void> _openInvoice() async {
     final c = _controller;
     final draft = await context.push<SupplierInvoiceDraft>(

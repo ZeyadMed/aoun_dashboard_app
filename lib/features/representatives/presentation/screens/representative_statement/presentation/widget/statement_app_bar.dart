@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../../../core/helpers/helpers.dart';
 import '../../../../../../../core/theme/app_colors.dart';
 import '../../../../../../../core/theme/app_text_theme.dart';
+import '../../../../../../../core/widgets/widgets.dart';
 import '../../../../../../contracts/models/lookup_models.dart';
 import '../../../../../../contracts/presentation/shared/lookup_picker_sheet.dart';
 import '../../../../../models/representative_statement_model.dart';
@@ -52,7 +53,7 @@ class StatementAppBar extends StatelessWidget {
       foregroundColor: AppColors.whiteColor,
       surfaceTintColor: Colors.transparent,
       centerTitle: true,
-      title: Text(
+      title: AppBarTitle(
         title.tr(),
         style: AppTextTheme.h4.copyWith(color: AppColors.whiteColor),
       ),

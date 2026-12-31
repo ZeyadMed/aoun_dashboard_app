@@ -38,6 +38,14 @@ extension ContextExtensions on BuildContext {
     return side > base ? side : base;
   }
 
+  /// المسافة تحت محتوى الـ bottom sheet: ارتفاع الكيبورد وهو مفتوح، أو
+  /// مساحة الـ home indicator في iOS وهو مقفول — عشان زرار "حفظ" ميتغطاش.
+  double get sheetBottomInset {
+    final keyboard = MediaQuery.viewInsetsOf(this).bottom;
+    final system = MediaQuery.viewPaddingOf(this).bottom;
+    return keyboard > system ? keyboard : system;
+  }
+
   ThemeData get theme => Theme.of(this);
 
   TextTheme get textTheme => Theme.of(this).textTheme;

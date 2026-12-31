@@ -53,12 +53,15 @@ class DirectContractNavBar extends StatelessWidget {
               child: Row(
                 spacing: 8.w,
                 children: [
-                  Expanded(
-                    child: _OutlineButton(
-                      label: 'direct_contract.cancel'.tr(),
-                      onPressed: submitting ? null : onCancel,
+                  // في المراجعة "حفظ العقد" بياخد مساحته، والإلغاء من زرار
+                  // الرجوع فوق.
+                  if (!isLast)
+                    Expanded(
+                      child: _OutlineButton(
+                        label: 'direct_contract.cancel'.tr(),
+                        onPressed: submitting ? null : onCancel,
+                      ),
                     ),
-                  ),
                   if (showBack)
                     Expanded(
                       child: _OutlineButton(
@@ -78,6 +81,7 @@ class DirectContractNavBar extends StatelessWidget {
                                           : 'direct_contract.save')
                                       .tr(),
                             loading: submitting,
+                            prominent: true,
                             onPressed: submitting ? null : onNext,
                           )
                         : _PrimaryButton(
@@ -147,12 +151,16 @@ class _PrimaryButton extends StatelessWidget {
     required this.onPressed,
     this.trailingIcon,
     this.loading = false,
+    this.prominent = false,
   });
 
   final String label;
   final VoidCallback? onPressed;
   final IconData? trailingIcon;
   final bool loading;
+
+  /// زرار الحفظ: أطول وخطه أكبر.
+  final bool prominent;
 
   @override
   Widget build(BuildContext context) {
@@ -165,7 +173,7 @@ class _PrimaryButton extends StatelessWidget {
         disabledBackgroundColor: AppColors.mainAppColor.withValues(
           alpha: loading ? 1 : 0.5,
         ),
-        minimumSize: Size(0, 46.h),
+        minimumSize: Size(0, prominent ? 52.h : 46.h),
         padding: EdgeInsets.symmetric(horizontal: 10.w),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
       ),
@@ -184,11 +192,14 @@ class _PrimaryButton extends StatelessWidget {
             SizedBox(width: 8.w),
           ],
           Flexible(
-            child: Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: AppTextTheme.buttonSmall,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                label,
+                maxLines: 1,
+                style:
+                    prominent ? AppTextTheme.button : AppTextTheme.buttonSmall,
+              ),
             ),
           ),
           if (icon != null) ...[

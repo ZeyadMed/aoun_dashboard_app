@@ -55,7 +55,7 @@ class ShareholderCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      s.phoneNumber,
+                      AppFormat.phone(s.phoneNumber),
                       maxLines: 1,
                       textDirection: TextDirection.ltr,
                       style: AppTextTheme.caption,
